@@ -1,9 +1,7 @@
 export const profile = {
   name: 'Aaryan Kandiah',
-  eyebrow: 'AI engineer · software builder · Singapore',
-  headline: 'I build AI systems and software for messy, real-world problems.',
-  introduction:
-    'I build agentic AI, backend services, and full-stack applications that turn complex workflows into reliable software. I like working close to users and solving the problems behind the requirements.',
+  headline: 'Aaryan Kandiah builds AI people can trust.',
+  introduction: 'AI engineer in Singapore and Master of Computing (AI) student at NUS.',
   email: 'aaryan.kandiah@u.nus.edu',
   location: 'Singapore',
   github: 'https://github.com/Aaryan126',
@@ -21,7 +19,6 @@ export const projects = [
     subtitle: 'Building reliable AI-assisted customer support',
     image: '/projects/boldr-signaldesk-echelon.webp',
     imagePosition: 'center 42%',
-    featured: true,
     year: '2026',
     role: 'AI workflow architecture and full-stack development',
     timeline: 'AI Workflow Competition · Echelon Singapore',
@@ -65,8 +62,7 @@ export const projects = [
     kicker: 'Agentic AI · Decision memory',
     subtitle: 'Turning browser research into lasting decision memory',
     image: '/projects/trace.png',
-    imageNaturalSize: true,
-    featured: true,
+    imagePosition: 'left top',
     year: '2026',
     role: 'AI evidence pipeline and full-stack development',
     timeline: 'Alibaba Cloud x Qoder Hackathon',
@@ -110,7 +106,6 @@ export const projects = [
     kicker: 'Localization · Generative workflow',
     subtitle: 'Localizing advertisements without flattening culture',
     image: '/projects/adapt.webp',
-    featured: false,
     year: '2026',
     role: 'Multi-model orchestration and full-stack development',
     timeline: 'Agent Forge AI Hackathon',
@@ -154,7 +149,6 @@ export const projects = [
     kicker: 'Browser product · Private AI',
     subtitle: 'Making background removal private and immediate',
     image: '/projects/alphadrop.webp',
-    featured: true,
     year: '2025',
     role: 'Frontend engineering and on-device ML integration',
     timeline: 'Independent shipped product',
@@ -260,43 +254,6 @@ export const projects = [
   },
 ]
 
-export const experiences = [
-  {
-    period: 'May 2025 to Apr 2026',
-    title: 'AI Innovation Engineer Intern',
-    company: 'Univers',
-    location: 'Singapore',
-    summary:
-      'Spent a year shipping AI agents, on-premises LLM deployments, and anomaly monitoring for clients.',
-    highlights: [
-      'Built a real-time anomaly monitoring service that cut detection time from ~30 to ~2 minutes, with alert thresholds calibrated on labelled historical incidents.',
-      'Built a full-stack agentic AI platform with a RAG pipeline that answers technical HVAC queries, cutting turnaround time by ~25%.',
-      'Developed backend APIs and data dashboards for 8 clients concurrently, reducing load time by 20%.',
-      'Deployed 2 on-premises AI solutions with locally hosted LLMs, keeping client data fully on-site.',
-    ],
-    skills: ['Python', 'Java', 'TypeScript', 'RAG', 'Docker', 'Linux'],
-  },
-  {
-    period: 'May to Jul 2023',
-    title: 'Technology Audit Services Intern',
-    company: 'Manulife Singapore',
-    location: 'Singapore',
-    summary:
-      'Supported SOX and China-market audits, documented evidence and conclusions, and built a Python repository scanner for potential privacy issues.',
-    skills: ['Audit', 'Evidence review', 'Python', 'Data analysis'],
-  },
-]
-
-export const research = {
-  period: 'Jan 2027 to Dec 2027 (expected)',
-  title: 'Master’s Dissertation',
-  company: 'NUS WING Research Group',
-  location: 'Singapore',
-  summary:
-    'Just getting started: tracing and mitigating user influence in fact-checking search agents, supervised by Dr. Cheng Xu and Prof. Min-Yen Kan. I’m studying how a user’s beliefs sway what an agent searches for, which evidence it trusts, and when it commits to a verdict.',
-  skills: ['Reinforcement learning', 'PyTorch', 'Python'],
-}
-
 export const credentials = [
   'AWS Certified AI Practitioner',
   'Google Advanced Data Analytics Certificate',
@@ -307,35 +264,147 @@ export const credentials = [
   'Python for Everybody · University of Michigan',
 ]
 
-export const interests = [
+// The home page argues four claims. Each proof is one peak on the claim's signal;
+// `figure` names a component in Figures.jsx and `project` links to that project.
+export const claims = [
   {
-    number: '01',
-    title: 'Agentic systems',
-    text: 'I’m interested in agents that reason, use tools, and coordinate across multi-step tasks, especially how memory, retrieval, and orchestration help them work with real systems.',
+    id: 'ship',
+    nav: 'Shipping',
+    tone: 'blue',
+    title: 'I ship AI that real clients use',
+    intro: 'I spent a year at Univers, from May 2025 to Apr 2026, as an AI Innovation Engineer Intern.',
+    proofs: [
+      {
+        label: 'Detection',
+        source: 'Univers',
+        title: 'Issues found in ~2 minutes, not ~30',
+        text: 'Engineers were checking by hand. I built a service that spots anomalies as they happen and emails an alert.',
+        figure: 'detection',
+      },
+      {
+        label: 'Clients',
+        source: 'Univers',
+        title: 'Dashboards, APIs and AI for real teams',
+        text: 'I worked across the stack, from data pipelines to language models running inside a client’s own network.',
+        stats: [
+          ['8', 'clients with live dashboards and APIs'],
+          ['2', 'AI systems run entirely on client hardware'],
+          ['~25%', 'faster answers to technical questions'],
+          ['20%', 'shorter dashboard load time'],
+        ],
+      },
+      {
+        label: 'Products',
+        source: 'AlphaDrop, a Chrome extension with 200+ users',
+        title: 'Background removal that never uploads your photo',
+        text: 'The AI model runs on your own computer, so it’s free and private. Drag to compare.',
+        figure: 'cutout',
+        project: 'alphadrop',
+      },
+    ],
   },
   {
-    number: '02',
-    title: 'Trustworthy and reliable AI',
-    text: 'I’m drawn to grounding, evaluation, and interpretability: understanding when an AI system can be trusted, where it fails, and how human oversight can make it more dependable.',
+    id: 'trust',
+    nav: 'Trust',
+    tone: 'pale',
+    title: 'I build agents that know when to stop',
+    intro: 'An AI that says “I don’t know” is worth more than one that guesses. I keep returning to this problem.',
+    proofs: [
+      {
+        label: 'SignalDesk',
+        source: 'Customer support',
+        title: 'It won’t answer without evidence',
+        text: 'SignalDesk drafts a reply only when company documents support it, then waits for a person. Try both questions.',
+        figure: 'approval',
+        project: 'boldr-signaldesk',
+      },
+      {
+        label: 'Research agents',
+        source: 'Research Orchestration',
+        title: 'Three agents that check each other',
+        text: 'They review literature across ~200 papers. One writes, one challenges the draft, and one goes back to the sources.',
+        figure: 'papers',
+        project: 'research-orchestration',
+      },
+    ],
   },
   {
-    number: '03',
-    title: 'Applied AI in the real world',
-    text: 'I enjoy exploring how AI fits into existing software and everyday workflows, from private, on-device inference to systems that help people make better decisions.',
+    id: 'win',
+    nav: 'Winning',
+    tone: 'plain',
+    title: 'I win when time is short',
+    intro: 'Two 1st places and a 1st runner-up, all between April and August 2026.',
+    proofs: [
+      {
+        label: 'ADapt',
+        source: '1st place, Agent Forge',
+        title: 'Adverts that change with the culture',
+        text: 'Several models work together to adapt an advert’s strategy, words and picture for six markets.',
+        figure: 'adverts',
+        project: 'adapt',
+      },
+      {
+        label: 'SignalDesk',
+        source: '1st place, Echelon Singapore',
+        title: '$16,000 for AI that won’t guess',
+        text: 'I presented SignalDesk on stage at the Echelon AI Workflow Competition in June 2026, after being selected from 147 builders.',
+        project: 'boldr-signaldesk',
+      },
+      {
+        label: 'Trace',
+        source: '1st runner-up, Qoder x Alibaba Cloud',
+        title: 'Git for your decisions',
+        text: 'Trace keeps the answer, the reasons and the evidence, so you and your coding agent can find out why. Select a point.',
+        figure: 'decision',
+        project: 'trace',
+      },
+    ],
+  },
+  {
+    id: 'study',
+    nav: 'Research',
+    tone: 'deep',
+    title: 'I study how AI goes wrong',
+    intro: 'Research is how I learn what to build next. I’m now starting my master’s dissertation with the NUS WING group.',
+    proofs: [
+      {
+        label: 'Dissertation',
+        source: 'NUS WING, just starting',
+        title: 'Can a user talk a fact-checker out of the truth?',
+        text: 'I’m studying how a person’s beliefs change what a search agent looks for, which evidence it trusts and when it settles on a verdict. Supervised by Dr. Cheng Xu and Prof. Min-Yen Kan.',
+      },
+      {
+        label: 'Chest X-ray',
+        source: 'Final-year project, NTU',
+        title: 'An X-ray model that shows its reasoning',
+        text: 'It detects 14 conditions with an average AUC of 0.845, trained on ~112,000 images. Drag to see what it looked at. Research use only.',
+        figure: 'xray',
+        project: 'chest-xray-classification',
+      },
+    ],
   },
 ]
 
-export const tools = [
-  'Agentic AI',
-  'RAG',
-  'API integration',
-  'React',
-  'TypeScript',
-  'Python',
-  'FastAPI',
-  'PyTorch',
-  'Responsible AI',
-  'Data visualization',
-  'Docker',
-  'MySQL',
+export const background = [
+  {
+    title: 'Education',
+    lines: [
+      'Master of Computing in Artificial Intelligence, NUS. Aug 2026 to Dec 2027 (expected).',
+      'Bachelor of Engineering in Electrical and Electronic Engineering, NTU. Honours (Distinction), Aug 2022 to Dec 2025.',
+    ],
+  },
+  {
+    title: 'Tools I use',
+    lines: ['Python, Java, TypeScript, SQL, PyTorch, LangGraph, FastAPI, Docker, Kubernetes, AWS and Google Cloud.'],
+  },
+  {
+    title: 'Before Univers',
+    lines: ['Technology audit intern at Manulife Singapore, May to Jul 2023. I built a Python scanner that looks for privacy risks in code.'],
+  },
+]
+
+export const nextSteps = [
+  { when: '2027', what: 'An internship alongside my master’s' },
+  { when: 'Dec 2027', what: 'Expected to finish my Master of Computing (AI)' },
+  { when: 'Full-time', what: 'AI, software or forward-deployed engineering' },
 ]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { credentials, experiences, profile, projects } from './portfolio'
+import { claims, credentials, profile, projects } from './portfolio'
 
 describe('portfolio content', () => {
   it('keeps stable, unique project routes', () => {
@@ -11,15 +11,16 @@ describe('portfolio content', () => {
     expect(slugs).toContain('alphadrop')
   })
 
-  it('features exactly three complete case studies', () => {
-    const featured = projects.filter((project) => project.featured)
-    expect(featured.map((project) => project.slug)).toEqual([
+  it('keeps four complete case studies', () => {
+    const caseStudies = projects.filter((project) => project.decisions)
+    expect(caseStudies.map((project) => project.slug)).toEqual([
       'boldr-signaldesk',
       'trace',
+      'adapt',
       'alphadrop',
     ])
 
-    featured.forEach((project) => {
+    caseStudies.forEach((project) => {
       expect(project.challenge).toBeTruthy()
       expect(project.constraints.length).toBeGreaterThanOrEqual(3)
       expect(project.decisions).toHaveLength(3)
@@ -30,9 +31,15 @@ describe('portfolio content', () => {
 
   it('preserves the complete portfolio evidence set', () => {
     expect(projects).toHaveLength(9)
-    expect(experiences).toHaveLength(2)
     expect(credentials).toHaveLength(7)
     expect(profile.email).toBe('aaryan.kandiah@u.nus.edu')
+  })
+
+  it('backs every claim with proofs that link to real projects', () => {
+    expect(claims.map(({ id }) => id)).toEqual(['ship', 'trust', 'win', 'study'])
+    claims.flatMap(({ proofs }) => proofs).filter(({ project }) => project).forEach(({ project }) => {
+      expect(projects.some(({ slug }) => slug === project)).toBe(true)
+    })
   })
 
   it('serves the resume under its download name', () => {

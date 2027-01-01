@@ -20,7 +20,6 @@ function dismissLoader() {
     window.clearTimeout(fallback)
     loader.remove()
     document.documentElement.classList.remove('no-transition')
-    window.dispatchEvent(new Event('portfolio-ready'))
   }
   // Startup styles or browser settings can suppress transitionend entirely.
   const fallback = window.setTimeout(finish, 550)
