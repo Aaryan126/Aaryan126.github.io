@@ -96,7 +96,7 @@ export const projects = [
     ],
     reflection:
       'Trace earned 1st Runner Up at the Alibaba Cloud x Qoder Hackathon in 2026. The delivered system combines a React decision-history canvas, a privacy-aware Chrome extension, and a native SwiftUI menu-bar app, validated with 235 automated tests across TypeScript/React and Swift.',
-    tech: ['React', 'TypeScript', 'SwiftUI', 'Chrome Extension API', 'MCP', 'Alibaba Qoder'],
+    tech: ['TypeScript', 'React', 'Node.js', 'SQLite', 'SwiftUI', 'Chrome Extension API', 'MCP', 'Alibaba Qoder'],
     link: 'https://github.com/Aaryan126/Trace',
     linkLabel: 'View repository',
   },
@@ -196,7 +196,7 @@ export const projects = [
     summary:
       'Three specialized agents automate literature review and claim verification across ~200 papers, retrieving evidence from ~5,000 indexed chunks in Elasticsearch.',
     outcome: 'Search, synthesis, review, and verification in one workflow',
-    tech: ['Google ADK', 'Gemini', 'Elasticsearch', 'FastAPI', 'React', 'MCP'],
+    tech: ['Google ADK', 'Gemini', 'Elasticsearch', 'ES|QL', 'FastAPI', 'React', 'MCP'],
     link: 'https://github.com/Aaryan126/Research_Agent',
     video: 'https://www.youtube.com/watch?v=KatuxMUNVjU',
   },
