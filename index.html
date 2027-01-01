@@ -2,11 +2,12 @@
 <html lang="en" class="no-transition">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aaryan Kandiah | AI & Software Engineer</title>
-    <meta name="description" content="Aaryan Kandiah builds AI systems and full-stack software for real-world problems. Explore projects and experience in agentic AI, software engineering, and customer-focused delivery." />
-    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="description" content="Aaryan Kandiah is an AI engineer and NUS Master of Computing (AI) student who builds AI people can trust. Open to 2027 internships and full-time opportunities." />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content="Aaryan Kandiah | AI & Software Engineer" />
     <meta property="og:description" content="Selected work in AI engineering, full-stack software, and real-world problem solving." />
     <meta property="og:type" content="website" />
@@ -17,10 +18,8 @@
     <script>
       (function() {
         var saved;
-        try { saved = localStorage.getItem('theme'); } catch (_) {}
-        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var preference = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        var theme = reducedMotion ? preference : 'light';
+        try { saved = localStorage.getItem('theme-choice'); } catch (_) {}
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
@@ -51,14 +50,11 @@
       #loader-logo {
         width: 48px;
         height: 48px;
-        border: 3px solid rgba(0, 0, 0, 0.1);
-        border-top-color: #3b82f6;
-        border-radius: 50%;
-        animation: spin 0.7s linear infinite;
+        color: #1f3fe0;
+        animation: spin 2.4s linear infinite;
       }
       [data-theme="dark"] #loader-logo {
-        border-color: rgba(255, 255, 255, 0.1);
-        border-top-color: #a1a1aa;
+        color: #a9c8ff;
       }
       @keyframes spin {
         to { transform: rotate(360deg); }
@@ -68,15 +64,15 @@
     <!-- Preconnect to font origins for faster loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-Dp4Pgz_b.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CRDWiePE.css">
+    <script type="module" crossorigin src="/assets/index-D2U0PuWh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CQbIgwDT.css">
   </head>
   <body>
     <!-- Loading screen | visible immediately, hidden after app is ready -->
     <div id="loader">
-      <div id="loader-logo"></div>
+      <svg id="loader-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.0 5.4L12.5 5.4L13.0 5.5L13.5 5.5L14.1 5.2L14.9 4.6L16.0 3.8L16.8 3.6L17.1 4.5L17.0 5.8L16.8 6.8L16.9 7.4L17.2 7.9L17.5 8.3L17.7 8.7L17.9 9.1L18.2 9.6L18.5 10.0L19.1 10.4L20.4 10.7L22.1 11.2L23.0 12.0L22.1 12.8L20.4 13.3L19.1 13.6L18.5 14.0L18.2 14.4L17.9 14.9L17.7 15.3L17.5 15.7L17.2 16.1L16.9 16.6L16.8 17.2L17.0 18.3L17.3 19.7L17.0 20.7L16.1 20.4L14.9 19.5L14.1 18.8L13.5 18.6L13.0 18.5L12.5 18.6L12.0 18.6L11.5 18.6L11.0 18.6L10.5 18.6L9.8 19.0L8.8 20.2L7.4 21.6L6.2 22.0L6.0 20.8L6.5 18.9L7.0 17.4L7.0 16.6L6.8 16.1L6.5 15.7L6.3 15.3L6.1 14.9L5.8 14.4L5.6 14.0L5.0 13.6L3.8 13.2L2.3 12.7L1.5 12.0L2.3 11.3L3.8 10.8L5.0 10.4L5.6 10.0L5.8 9.6L6.1 9.1L6.3 8.7L6.5 8.3L6.8 7.9L7.1 7.4L7.1 6.8L6.9 5.6L6.6 4.1L6.9 3.2L7.9 3.4L9.0 4.4L9.9 5.2L10.5 5.4L11.0 5.5L11.5 5.4Z" stroke="currentColor" stroke-linejoin="round" /></svg>
     </div>
 
     <div id="root"></div>
