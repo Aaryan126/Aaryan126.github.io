@@ -267,8 +267,8 @@ textarea {
 
 .pf-experience ol > li {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-  gap: 12px 6vw;
+  grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 16px 48px;
 }
 
 .pf-experience h3 {
@@ -284,6 +284,87 @@ textarea {
   display: grid;
   gap: 10px;
   max-width: 60ch;
+}
+
+.pf-job {
+  width: 240px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pf-job__faint {
+  opacity: 0.4;
+}
+
+.pf-job__solid,
+.pf-job__code {
+  fill: currentColor;
+  stroke: none;
+}
+
+.pf-job__code {
+  opacity: 0.35;
+}
+
+.pf-job__trace {
+  stroke: var(--pf-accent);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: pf-trace 7s ease-in-out infinite backwards;
+}
+
+.pf-job__feed {
+  animation: pf-feed 9s linear infinite;
+}
+
+.pf-job__alert {
+  fill: var(--pf-accent);
+  stroke: none;
+  font-size: 13px;
+  font-weight: 600;
+  animation: pf-alert 9s linear infinite;
+}
+
+.pf-job__risk {
+  fill: var(--pf-accent);
+  stroke: none;
+  animation: pf-risk 6s linear infinite;
+}
+
+.pf-job__scan {
+  stroke: var(--pf-accent);
+  animation: pf-scan 6s linear infinite;
+}
+
+@keyframes pf-trace {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  12%, 60% { stroke-dashoffset: 0; opacity: 1; }
+  66%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pf-feed {
+  to { transform: translateX(-240px); }
+}
+
+@keyframes pf-alert {
+  0%, 14% { opacity: 0; }
+  17%, 100% { opacity: 1; }
+}
+
+@keyframes pf-risk {
+  0%, 37% { fill: currentColor; opacity: 0.35; }
+  40%, 92% { fill: var(--pf-accent); opacity: 1; }
+  100% { fill: currentColor; opacity: 0.35; }
+}
+
+@keyframes pf-scan {
+  0% { transform: none; opacity: 1; }
+  70% { transform: translateY(96px); opacity: 1; }
+  76%, 100% { transform: translateY(96px); opacity: 0; }
 }
 
 /* Claims */

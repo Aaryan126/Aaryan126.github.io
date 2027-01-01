@@ -401,12 +401,14 @@ export const experience = [
     company: 'BuilderLab',
     role: 'Full-stack R&D Engineer',
     dates: 'Dec 2026 to present',
+    figure: 'circuit',
     points: ['Working on “Cursor for hardware”. I’ll share more once it’s public.'],
   },
   {
     company: 'Univers',
     role: 'AI Innovation Engineer Intern',
     dates: 'May 2025 to Apr 2026',
+    figure: 'feed',
     points: [
       'Built a full-stack agentic AI platform with the engineering and go-to-market teams, to answer technical questions about HVAC systems.',
       'Set up AI systems with locally hosted language models, so client data never left their site.',
@@ -417,6 +419,7 @@ export const experience = [
     company: 'Manulife Singapore',
     role: 'Technology Audit Services Intern',
     dates: 'May to Jul 2023',
+    figure: 'scanner',
     points: ['Worked on technology audits and built a Python scanner that looks for privacy risks in code.'],
   },
 ]

@@ -4,6 +4,7 @@ import { useSignals } from '../hooks/useSignals'
 import { background, claims, credentials, experience, nextSteps, profile, projects } from '../data/portfolio'
 import ClaimCheck from './ClaimCheck'
 import ClaimSection, { SignalEdge } from './ClaimSection'
+import JobFigure from './JobFigure'
 import SiteHeader from './SiteHeader'
 
 const claimedProjects = new Set(claims.flatMap(({ proofs }) => proofs.map(({ project }) => project)))
@@ -38,8 +39,9 @@ function Experience() {
       <div className="pf-shell">
         <h2>Work experience</h2>
         <ol>
-          {experience.map(({ company, role, dates, points }) => (
+          {experience.map(({ company, role, dates, figure, points }) => (
             <li key={company}>
+              <JobFigure name={figure} />
               <div>
                 <h3>{company}</h3>
                 <p>{role}</p>
