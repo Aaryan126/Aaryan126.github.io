@@ -182,10 +182,10 @@ function spinPoint(point, { center, axes: [a, b], speed }, time) {
 // `facing` is the angle that shows the object best; it sways gently around it.
 function solid(curves, facing) {
   const dots = spreadDots(curves)
-  return (i, time, { width, height, turn }) => {
+  return (i, time, { width, height }) => {
     const { point, hot, spin } = dots[i]
     const [x, y, z] = spin ? spinPoint(point, spin, time) : point
-    const angle = facing + turn + Math.sin(time * 0.9) * 0.3
+    const angle = facing + Math.sin(time * 0.9) * 0.3
     const across = x * Math.cos(angle) - z * Math.sin(angle)
     const away = x * Math.sin(angle) + z * Math.cos(angle)
     const up = y * Math.cos(CAMERA_TILT) - away * Math.sin(CAMERA_TILT)
