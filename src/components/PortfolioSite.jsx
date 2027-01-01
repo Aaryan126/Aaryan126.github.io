@@ -1,10 +1,10 @@
 import { Fragment, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useSignals } from '../hooks/useSignals'
-import { background, claims, credentials, experience, nextSteps, profile, projects } from '../data/portfolio'
+import { background, claims, credentials, nextSteps, profile, projects } from '../data/portfolio'
 import ClaimCheck from './ClaimCheck'
 import ClaimSection, { SignalEdge } from './ClaimSection'
-import JobFigure from './JobFigure'
+import Experience from './Experience'
 import SiteHeader from './SiteHeader'
 
 const claimedProjects = new Set(claims.flatMap(({ proofs }) => proofs.map(({ project }) => project)))
@@ -29,29 +29,6 @@ function Hero() {
         <ContactActions />
       </div>
       <img src="/projects/boldr-signaldesk-echelon.webp" alt="Aaryan presenting SignalDesk on stage at Echelon Singapore" />
-    </section>
-  )
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="pf-experience pf-tone-pale">
-      <div className="pf-shell">
-        <h2>Work experience</h2>
-        <ol>
-          {experience.map(({ company, role, dates, figure, points }) => (
-            <li key={company}>
-              <JobFigure name={figure} />
-              <div>
-                <h3>{company}</h3>
-                <p>{role}</p>
-                <p>{dates}</p>
-              </div>
-              <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   )
 }
