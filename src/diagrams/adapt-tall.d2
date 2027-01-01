@@ -1,22 +1,3 @@
-# The same pipeline as adapt-wide.d2, arranged for phones.
-...@styles
 direction: down
-
-notes: "You\nTone,\naudience" {class: input}
-market: "Market\nLanguage,\ntaboos" {class: input}
-advert: "Advert\nWords,\nstyle" {class: input}
-strategy: "Strategy\nWhat to keep, what to change,\nwhich languages to use" {class: step; style.font-size: 19}
-make: "" {
-  class: group
-  direction: down
-  words: "Words\nWritten fresh in each\nlocal language" {class: step; style.font-size: 19}
-  picture: "Picture\nSame scene, with only the\nlocal details changed" {class: step; style.font-size: 19}
-  words -> picture: headline {class: flow; style.font-size: 17}
-}
-result: "Localised advert\nReady to post to TikTok" {class: result; style.font-size: 19}
-
-advert -> strategy {class: flow}
-market -> strategy {class: flow}
-notes -> strategy {class: flow}
-strategy -> make {class: flow}
-make -> result {class: flow}
+...@styles
+...@adapt

@@ -74,9 +74,8 @@ function XrayHeatmap() {
   )
 }
 
-const ADAPT_SUMMARY = 'How ADapt works: the original advert, a market profile and your instructions shape one strategy. '
-  + 'The strategy drives the words, written in each local language, and the picture, which uses the new headline. '
-  + 'Together they make a localised advert, ready to post to TikTok.'
+const ADAPT_SUMMARY = 'How ADapt works: the advert, the market and the brief shape one strategy. '
+  + 'The strategy drives the copy and the image, which make the localised ad.'
 
 function AdaptPipeline() {
   return (

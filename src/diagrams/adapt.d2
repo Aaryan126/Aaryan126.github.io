@@ -1,0 +1,16 @@
+# ADapt's creative pipeline, from pipeline.py and generate.py in the ADapt repo.
+advert: Advert {class: box}
+market: Market {class: box}
+brief: Brief {class: box}
+strategy: Strategy {class: key}
+copy: Copy {class: box}
+image: Image {class: box}
+result: Localised ad {class: box}
+
+advert -> strategy {class: flow}
+market -> strategy {class: flow}
+brief -> strategy {class: flow}
+strategy -> copy {class: flow}
+strategy -> image {class: flow}
+copy -> result {class: flow}
+image -> result {class: flow}

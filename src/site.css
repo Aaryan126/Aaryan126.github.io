@@ -540,7 +540,8 @@ textarea {
 }
 
 .pf-diagram {
-  --pf-diagram-input: color-mix(in srgb, var(--pf-text) 12%, var(--pf-ground));
+  --pf-diagram-outline: color-mix(in srgb, var(--pf-text) 40%, var(--pf-ground));
+  --pf-diagram-line: color-mix(in srgb, var(--pf-text) 65%, var(--pf-ground));
 }
 
 .pf-diagram svg {
@@ -551,11 +552,6 @@ textarea {
 
 .pf-diagram text {
   font-family: var(--pf-body);
-  font-weight: 400;
-}
-
-.pf-diagram tspan:first-child,
-.pf-diagram .flow text {
   font-weight: 600;
 }
 

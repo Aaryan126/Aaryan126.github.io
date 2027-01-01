@@ -1,22 +1,3 @@
-# ADapt's creative pipeline, from pipeline.py and generate.py in the ADapt repo.
+direction: right
 ...@styles
-direction: down
-
-notes: "Your instructions\nTone, audience\nand platform" {class: input}
-market: "Market profile\nLanguages, values, festivals,\nhumour and taboos" {class: input}
-advert: "Original advert\nA vision model reads its\nproduct, words and style" {class: input}
-strategy: "Strategy\nWhat to keep, what to change, which languages to use" {class: step}
-make: "" {
-  class: group
-  direction: right
-  words: "Words\nWritten fresh in each\nlocal language" {class: step}
-  picture: "Picture\nSame scene, with only the\nlocal details changed" {class: step}
-  words -> picture: headline {class: flow}
-}
-result: "Localised advert\nReady to post to TikTok" {class: result}
-
-advert -> strategy {class: flow}
-market -> strategy {class: flow}
-notes -> strategy {class: flow}
-strategy -> make {class: flow}
-make -> result {class: flow}
+...@adapt
