@@ -1396,7 +1396,7 @@ ${profile.email}`,
     body: `Project Highlights:
 
 1. Research Orchestration System
-   Multi-agent system for automated literature reviews using Elasticsearch and ES|QL. Three specialized agents search, synthesize, and cross-verify findings.
+   Multi-agent system for automated literature reviews using Google ADK, Gemini and Elasticsearch. Three specialized agents search, synthesize, and cross-verify findings.
 
 2. AlphaDrop (200+ Users)
    AI-powered background removal Chrome extension. Runs entirely in-browser using ONNX runtime. Fast, private, and free.

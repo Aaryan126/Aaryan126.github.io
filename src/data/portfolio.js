@@ -109,9 +109,9 @@ export const projects = [
     year: '2026',
     role: 'Multi-model orchestration and full-stack development',
     timeline: 'Agent Forge AI Hackathon',
-    outcome: '1st place out of 20+ teams · six Southeast Asian markets',
+    outcome: '1st place out of 20+ teams · six Asian markets',
     summary:
-      'A multi-model pipeline that produces culturally adapted strategy, multilingual copy, and localized imagery for advertising across Southeast Asia.',
+      'A multi-model pipeline that produces culturally adapted strategy, multilingual copy, and localized imagery for advertising in Singapore, Thailand, Malaysia, Indonesia, China and the Philippines.',
     challenge:
       'Localization is more than translation. The product had to coordinate several model outputs while keeping market context, copy, and imagery legible as one coherent workflow.',
     constraints: [
@@ -139,7 +139,7 @@ export const projects = [
     ],
     reflection:
       'ADapt demonstrates the value of orchestration, but cultural quality still requires local judgment. The next iteration would add native-speaker review, explicit edit history, and comparison tools between source and adapted campaigns.',
-    tech: ['FastAPI', 'React', 'GPT-5.4', 'GLM-5.1', 'Gemini 3.1 Flash', 'Publer API'],
+    tech: ['FastAPI', 'React', 'GPT-5.4', 'DeepSeek-V3.2', 'Gemini 3.1 Flash', 'Publer API'],
     link: 'https://github.com/Aaryan126/ADapt',
     linkLabel: 'View repository',
   },
@@ -196,7 +196,7 @@ export const projects = [
     summary:
       'Three specialized agents automate literature review and claim verification across ~200 papers, retrieving evidence from ~5,000 indexed chunks in Elasticsearch.',
     outcome: 'Search, synthesis, review, and verification in one workflow',
-    tech: ['Elastic Agent Builder', 'Elasticsearch', 'ES|QL', 'FastAPI', 'React', 'MCP'],
+    tech: ['Google ADK', 'Gemini', 'Elasticsearch', 'FastAPI', 'React', 'MCP'],
     link: 'https://github.com/Aaryan126/Research_Agent',
     video: 'https://www.youtube.com/watch?v=KatuxMUNVjU',
   },
@@ -224,7 +224,7 @@ export const projects = [
       'A modified DenseNet-121 that detects 14 thoracic abnormalities from ~112k X-ray images, with Grad-CAM showing which image regions drove each prediction.',
     outcome: '0.845 average AUC · 15% fewer false negatives',
     tech: ['PyTorch', 'DenseNet', 'Explainable AI', 'Grad-CAM'],
-    link: 'https://github.com/Aaryan126/FYP_Website',
+    link: 'https://github.com/Aaryan126/FYP-Interpretable-CXR-Classifier',
   },
   {
     slug: 'ship-navigation',
