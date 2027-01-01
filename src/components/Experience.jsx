@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 import { experience } from '../data/portfolio'
 import { startDotField } from '../lib/dotField'
 
-const SWITCH_MS = 2000
+const SWITCH_MS = 3500
 
 function DotPicture({ shape, label }) {
   const still = useReducedMotion()
