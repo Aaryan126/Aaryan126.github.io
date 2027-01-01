@@ -539,16 +539,29 @@ textarea {
   outline-offset: 3px;
 }
 
-.pf-adverts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  align-items: end;
+.pf-diagram {
+  --pf-diagram-input: color-mix(in srgb, var(--pf-text) 12%, var(--pf-ground));
 }
 
-.pf-adverts img {
+.pf-diagram svg {
+  display: block;
   width: 100%;
-  border-radius: 6px;
+  height: auto;
+}
+
+.pf-diagram text {
+  font-family: var(--pf-body);
+  font-weight: 400;
+}
+
+.pf-diagram tspan:first-child,
+.pf-diagram .flow text {
+  font-weight: 600;
+}
+
+.pf-diagram__tall {
+  display: none;
+  max-width: 400px;
 }
 
 .pf-papers__dots {
@@ -992,6 +1005,14 @@ textarea {
 
   .pf-papers__dots {
     grid-template-columns: repeat(25, 1fr);
+  }
+
+  .pf-diagram__wide {
+    display: none;
+  }
+
+  .pf-diagram__tall {
+    display: block;
   }
 
   .pf-side a {

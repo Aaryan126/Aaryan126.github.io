@@ -339,8 +339,8 @@ export const claims = [
         label: 'ADapt',
         source: '1st place, Agent Forge',
         title: 'Adverts that change with the culture',
-        text: 'Several models work together to adapt an advert’s strategy, words and picture for six markets.',
-        figure: 'adverts',
+        text: 'ADapt plans before it creates. One strategy for each market decides both the words and the picture, across six markets.',
+        figure: 'adaptPipeline',
         project: 'adapt',
       },
       {

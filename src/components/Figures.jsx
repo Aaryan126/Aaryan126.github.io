@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import adaptTall from '../diagrams/adapt-tall.svg?raw'
+import adaptWide from '../diagrams/adapt-wide.svg?raw'
 
 const IMAGES = '/projects/figures'
 
@@ -72,17 +74,15 @@ function XrayHeatmap() {
   )
 }
 
-function AdvertPair() {
+const ADAPT_SUMMARY = 'How ADapt works: the original advert, a market profile and your instructions shape one strategy. '
+  + 'The strategy drives the words, written in each local language, and the picture, which uses the new headline. '
+  + 'Together they make a localised advert, ready to post to TikTok.'
+
+function AdaptPipeline() {
   return (
-    <div className="pf-adverts">
-      <figure>
-        <img src={`${IMAGES}/advert.jpg`} alt="Original advert with a polar bear" loading="lazy" />
-        <figcaption>Original</figcaption>
-      </figure>
-      <figure>
-        <img src={`${IMAGES}/advert-singapore.jpg`} alt="Adapted advert with a lion and Marina Bay Sands" loading="lazy" />
-        <figcaption>Adapted for Singapore</figcaption>
-      </figure>
+    <div className="pf-diagram" role="img" aria-label={ADAPT_SUMMARY}>
+      <div className="pf-diagram__wide" dangerouslySetInnerHTML={{ __html: adaptWide }} />
+      <div className="pf-diagram__tall" dangerouslySetInnerHTML={{ __html: adaptTall }} />
     </div>
   )
 }
@@ -214,7 +214,7 @@ const FIGURES = {
   cutout: Cutout,
   approval: ApprovalGate,
   papers: PaperReview,
-  adverts: AdvertPair,
+  adaptPipeline: AdaptPipeline,
   decision: DecisionHistory,
   xray: XrayHeatmap,
 }
