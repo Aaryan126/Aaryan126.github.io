@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Aaryan Kandiah',
-  headline: 'Aaryan Kandiah builds AI people can trust.',
-  introduction: 'AI engineer in Singapore and Master of Computing (AI) student at NUS.',
+  headline: 'Building AI people can trust.',
+  introduction: 'I’m Aaryan Kandiah, an AI engineer in Singapore and a Master of Computing (AI) student at NUS.',
   email: 'aaryan.kandiah@u.nus.edu',
   location: 'Singapore',
   github: 'https://github.com/Aaryan126',

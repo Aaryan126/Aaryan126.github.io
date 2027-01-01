@@ -23,7 +23,8 @@ function Hero() {
     <section className="pf-shell pf-hero" aria-labelledby="hero-title">
       <div>
         <h1 id="hero-title">{profile.headline}</h1>
-        <p>{profile.introduction} {profile.availability}.</p>
+        <p>{profile.introduction}</p>
+        <p>{profile.availability}.</p>
         <ContactActions />
       </div>
       <img src="/projects/boldr-signaldesk-echelon.webp" alt="Aaryan presenting SignalDesk on stage at Echelon Singapore" />

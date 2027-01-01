@@ -229,8 +229,13 @@ textarea {
 }
 
 .pf-hero p {
-  max-width: 48ch;
-  margin-block: 20px 18px;
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: 1.1875rem;
+}
+
+.pf-hero p + p {
+  margin-block: 8px 22px;
 }
 
 .pf-hero img {
