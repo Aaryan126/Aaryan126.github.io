@@ -154,7 +154,7 @@ export const projects = [
     year: '2025',
     role: 'Frontend engineering and on-device ML integration',
     timeline: 'Independent shipped product',
-    outcome: '200+ users · processing stays in the browser',
+    outcome: '400+ users · processing stays in the browser',
     summary:
       'A focused Chrome extension that removes image backgrounds locally with ONNX. Fast, private, and free, with no upload step or server dependency.',
     challenge:
@@ -183,7 +183,7 @@ export const projects = [
       },
     ],
     reflection:
-      'The extension has validated demand with more than 200 users. A next iteration would measure completion and repeat-use patterns, improve edge refinement controls, and test clearer before-and-after comparison states.',
+      'The extension has validated demand with more than 400 users. A next iteration would measure completion and repeat-use patterns, improve edge refinement controls, and test clearer before-and-after comparison states.',
     tech: ['JavaScript', 'ONNX Runtime', 'Canvas API', 'Chrome Extension API'],
     link: 'https://chromewebstore.google.com/detail/alphadrop/hbmfofpedlbllenmpnebikhadgkplobj',
     linkLabel: 'Open Chrome Web Store',
@@ -284,7 +284,7 @@ export const claims = [
       },
       {
         label: 'Products',
-        source: 'AlphaDrop, a Chrome extension with 200+ users',
+        source: 'AlphaDrop, a Chrome extension with 400+ users',
         title: 'Background removal that never uploads your photo',
         text: 'The AI model runs on your own computer, so it’s free and private. Drag to compare.',
         figure: 'cutout',
@@ -396,6 +396,31 @@ export const claims = [
   },
 ]
 
+export const experience = [
+  {
+    company: 'BuilderLab',
+    role: 'Full-stack R&D Engineer',
+    dates: 'Dec 2026 to present',
+    points: ['Working on “Cursor for hardware”. I’ll share more once it’s public.'],
+  },
+  {
+    company: 'Univers',
+    role: 'AI Innovation Engineer Intern',
+    dates: 'May 2025 to Apr 2026',
+    points: [
+      'Built a full-stack agentic AI platform with the engineering and go-to-market teams, to answer technical questions about HVAC systems.',
+      'Set up AI systems with locally hosted language models, so client data never left their site.',
+      'Tuned alert thresholds on past incidents to balance missed issues against false alarms.',
+    ],
+  },
+  {
+    company: 'Manulife Singapore',
+    role: 'Technology Audit Services Intern',
+    dates: 'May to Jul 2023',
+    points: ['Worked on technology audits and built a Python scanner that looks for privacy risks in code.'],
+  },
+]
+
 export const background = [
   {
     title: 'Education',
@@ -407,10 +432,6 @@ export const background = [
   {
     title: 'Tools I use',
     lines: ['Python, Java, TypeScript, SQL, PyTorch, LangGraph, FastAPI, Docker, Kubernetes, AWS and Google Cloud.'],
-  },
-  {
-    title: 'Before Univers',
-    lines: ['Technology audit intern at Manulife Singapore, May to Jul 2023. I built a Python scanner that looks for privacy risks in code.'],
   },
 ]
 

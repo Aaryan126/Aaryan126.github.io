@@ -1,7 +1,7 @@
 import { Fragment, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useSignals } from '../hooks/useSignals'
-import { background, claims, credentials, nextSteps, profile, projects } from '../data/portfolio'
+import { background, claims, credentials, experience, nextSteps, profile, projects } from '../data/portfolio'
 import ClaimCheck from './ClaimCheck'
 import ClaimSection, { SignalEdge } from './ClaimSection'
 import SiteHeader from './SiteHeader'
@@ -28,6 +28,28 @@ function Hero() {
         <ContactActions />
       </div>
       <img src="/projects/boldr-signaldesk-echelon.webp" alt="Aaryan presenting SignalDesk on stage at Echelon Singapore" />
+    </section>
+  )
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="pf-experience pf-tone-pale">
+      <div className="pf-shell">
+        <h2>Work experience</h2>
+        <ol>
+          {experience.map(({ company, role, dates, points }) => (
+            <li key={company}>
+              <div>
+                <h3>{company}</h3>
+                <p>{role}</p>
+                <p>{dates}</p>
+              </div>
+              <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
@@ -108,9 +130,11 @@ export default function PortfolioSite() {
       <SiteHeader />
       <main>
         <Hero />
+        <SignalEdge from="plain" to="pale" seed={7} />
+        <Experience />
         {claims.map((claim, i) => (
           <Fragment key={claim.id}>
-            <SignalEdge from={claims[i - 1]?.tone ?? 'plain'} to={claim.tone} seed={i + 1} />
+            <SignalEdge from={claims[i - 1]?.tone ?? 'pale'} to={claim.tone} seed={i + 1} />
             <ClaimSection claim={claim} />
           </Fragment>
         ))}

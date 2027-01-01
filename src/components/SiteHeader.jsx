@@ -4,7 +4,11 @@ import { claims } from '../data/portfolio'
 import { useTheme } from '../context/useTheme'
 import SignatureMark from './SignatureMark'
 
-const SECTIONS = [...claims.map(({ id, nav }) => ({ id, nav })), { id: 'next', nav: 'Next' }]
+const SECTIONS = [
+  { id: 'experience', nav: 'Experience' },
+  ...claims.map(({ id, nav }) => ({ id, nav })),
+  { id: 'next', nav: 'Next' },
+]
 
 function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme()

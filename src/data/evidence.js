@@ -1,6 +1,7 @@
 // Resume facts the claim checker may cite. `kind` narrows claims such as
 // "worked at ..." to employers and "graduated from ..." to education.
 export const evidence = [
+  { kind: 'work', source: 'BuilderLab', text: 'Full-stack R&D Engineer at BuilderLab, Dec 2026 to present.' },
   { kind: 'work', source: 'Univers', text: 'AI Innovation Engineer Intern at Univers, May 2025 to Apr 2026.' },
   { kind: 'work', source: 'Univers', text: 'Built a monitoring service that detects anomalies in real time, cutting detection time from ~30 to ~2 minutes.' },
   { kind: 'work', source: 'Univers', text: 'Built a full-stack agentic AI platform with a RAG pipeline over a vector database, cutting turnaround time by ~25%.' },
@@ -20,7 +21,7 @@ export const evidence = [
   { kind: 'project', source: 'Research Orchestration', text: 'Multi-agent system that automates literature reviews and claim verification across ~200 papers with Elasticsearch.' },
   { kind: 'project', source: 'Trace', text: 'Built a read-only MCP server with 5 decision-retrieval tools for coding agents.' },
   { kind: 'project', source: 'Chest X-ray', text: 'Trained a deep learning model in PyTorch to detect 14 abnormalities from ~112k X-ray images, with 0.845 average AUC.' },
-  { kind: 'project', source: 'AlphaDrop', text: 'Shipped AlphaDrop, a Chrome extension for background removal with 200+ users.' },
+  { kind: 'project', source: 'AlphaDrop', text: 'Shipped AlphaDrop, a Chrome extension for background removal with 400+ users.' },
   { kind: 'research', source: 'NUS WING', text: 'Researching how reinforcement learning can keep fact-checking search agents tied to evidence.' },
   { kind: 'certification', source: 'AWS', text: 'AWS Certified AI Practitioner.' },
   { kind: 'certification', source: 'Google', text: 'Google Advanced Data Analytics Certificate.' },

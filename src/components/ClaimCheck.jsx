@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { checkClaim } from '../lib/claimCheck'
 
-const EXAMPLES = ['worked at Google', 'knows Docker', 'won 10 hackathons', 'has shipped AI to production']
+const EXAMPLES = ['worked at Univers', 'knows Docker', 'won 10 hackathons', 'has shipped AI to production']
 
 const VERDICTS = {
   supported: 'Supported.',

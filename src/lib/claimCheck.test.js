@@ -9,6 +9,7 @@ describe('claim checker', () => {
     'won a hackathon',
     'won 3 hackathons',
     'worked at Univers',
+    'works at BuilderLab',
     'has an AWS certificate',
     'speaks French',
     'studies at NUS',
