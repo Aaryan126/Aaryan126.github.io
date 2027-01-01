@@ -73,7 +73,10 @@ export default function CaseStudyPage() {
           <div>
             <h3>Built with</h3>
             <p>{project.tech.join(', ')}</p>
-            <a className="pf-button" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel}</a>
+            <div className="pf-actions">
+              <a className="pf-button" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel}</a>
+              {project.video && <a className="pf-button pf-button--outline" href={project.video} target="_blank" rel="noreferrer">Watch the demo</a>}
+            </div>
           </div>
         </section>
 

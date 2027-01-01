@@ -54,6 +54,7 @@ export const projects = [
       'The strongest part of SignalDesk is not the generated reply; it is the set of boundaries around it. A next iteration would test the review states with support teams and measure whether evidence presentation reduces approval time without encouraging rubber-stamping.',
     tech: ['FastAPI', 'Next.js', 'React', 'TypeScript', 'GLM-5.1', 'Responsible AI'],
     link: 'https://github.com/Aaryan126/BOLDR_Aaryan',
+    video: 'https://www.youtube.com/watch?v=aS8YWm4iLyw&t=2s',
     linkLabel: 'View repository',
   },
   {
@@ -98,6 +99,7 @@ export const projects = [
       'Trace earned 1st Runner Up at the Alibaba Cloud x Qoder Hackathon in 2026. The delivered system combines a React decision-history canvas, a privacy-aware Chrome extension, and a native SwiftUI menu-bar app, validated with 235 automated tests across TypeScript/React and Swift.',
     tech: ['TypeScript', 'React', 'Node.js', 'SQLite', 'SwiftUI', 'Chrome Extension API', 'MCP', 'Alibaba Qoder'],
     link: 'https://github.com/Aaryan126/Trace',
+    video: 'https://www.youtube.com/watch?v=PKBN_KdbL38&t=2s',
     linkLabel: 'View repository',
   },
   {
@@ -199,19 +201,6 @@ export const projects = [
     tech: ['Google ADK', 'Gemini', 'Elasticsearch', 'ES|QL', 'FastAPI', 'React', 'MCP'],
     link: 'https://github.com/Aaryan126/Research_Agent',
     video: 'https://www.youtube.com/watch?v=KatuxMUNVjU',
-  },
-  {
-    slug: 'spotify-visualizer',
-    title: 'Spotify Streaming History Visualizer',
-    kicker: 'Data visualization',
-    subtitle: 'Turning listening history into an explorable personal story',
-    image: '/projects/spotify_viz.webp',
-    year: '2025',
-    summary:
-      'An interactive dashboard for exploring top tracks, artists, listening patterns, and yearly recaps through multiple visual forms.',
-    outcome: 'Bubble charts, time series, radar charts, and yearly recaps',
-    tech: ['React', 'Recharts', 'Tailwind CSS'],
-    link: 'https://startling-marshmallow-c649ed.netlify.app/',
   },
   {
     slug: 'chest-xray-classification',
@@ -333,7 +322,6 @@ export const claims = [
     nav: 'Winning',
     tone: 'plain',
     title: 'I win when time is short',
-    intro: 'Two 1st places and a 1st runner-up, all between April and August 2026.',
     proofs: [
       {
         label: 'ADapt',
@@ -348,6 +336,7 @@ export const claims = [
         source: '1st place, Echelon Singapore',
         title: '$16,000 for AI that won’t guess',
         text: 'I presented SignalDesk on stage at the Echelon AI Workflow Competition in June 2026, after being selected from 147 builders.',
+        figure: 'echelonAward',
         project: 'boldr-signaldesk',
       },
       {
@@ -357,6 +346,28 @@ export const claims = [
         text: 'Trace keeps the answer, the reasons and the evidence, so you and your coding agent can find out why. Select a point.',
         figure: 'decision',
         project: 'trace',
+      },
+      {
+        label: 'More',
+        title: 'Three more results',
+        awards: [
+          {
+            result: '1st place, Health & Wellness',
+            event: 'Microsoft Copilot Buildathon 2026',
+            text: 'Belonging Buddy, an AI assistant that helps students find low-pressure ways to connect and get support.',
+          },
+          {
+            result: '2nd runner-up',
+            event: 'Ship It Hack, with Replit',
+            text: 'RehabLens AI, which plans physiotherapy and tracks each movement by camera. My team built it in under an hour.',
+          },
+          {
+            result: 'Honorable mention',
+            event: 'Alibaba x Wan video competition',
+            text: 'The Bowl That Remembers, a short film about Singapore’s history made with Wan and kakis.ai.',
+            video: 'https://www.youtube.com/watch?v=_IbUlOCyRg8',
+          },
+        ],
       },
     ],
   },

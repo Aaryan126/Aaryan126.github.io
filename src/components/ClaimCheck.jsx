@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { checkClaim } from '../lib/claimCheck'
 
-const EXAMPLES = ['worked at Google', 'knows Docker', 'won 5 hackathons', 'has shipped AI to production']
+const EXAMPLES = ['worked at Google', 'knows Docker', 'won 10 hackathons', 'has shipped AI to production']
 
 const VERDICTS = {
   supported: 'Supported.',
@@ -21,7 +21,7 @@ function Verdict({ result }) {
     <div className={`pf-verdict pf-verdict--${verdict}`} role="status">
       <h3>{VERDICTS[verdict]}</h3>
       {reason && <p>{REASONS[reason]}</p>}
-      {verdict !== 'supported' && missing.length > 0 && <p>Nothing on my resume backs “{missing.join('”, “')}”.</p>}
+      {verdict !== 'supported' && missing.length > 0 && <p>I found nothing to back “{missing.join('”, “')}”.</p>}
       {match && <p>{verdict === 'unsupported' ? 'Closest line' : 'Source'}, {match.source}: {match.text}</p>}
     </div>
   )
@@ -46,7 +46,7 @@ export default function ClaimCheck() {
       <div className="pf-shell pf-check__layout">
         <div>
           <h2 id="claim-title">Have a claim of your own?</h2>
-          <p>Type something about me. The page searches my resume for proof and tells you if there isn’t any. It matches words and isn’t an LLM.</p>
+          <p>Type something about me. The page searches my resume and results for proof and tells you if there isn’t any. It matches words and isn’t an LLM.</p>
         </div>
         <div>
           <form onSubmit={submit}>

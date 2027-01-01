@@ -21,8 +21,8 @@ describe('claim checker', () => {
 
   it.each([
     'worked at Google',
-    'won 5 hackathons',
-    'won five hackathons',
+    'won 10 hackathons',
+    'won ten hackathons',
     'has 10 years of experience',
     'knows Rust',
     'has a PhD',

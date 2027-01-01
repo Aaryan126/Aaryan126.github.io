@@ -5,16 +5,16 @@ import adaptWide from '../diagrams/adapt-wide.svg?raw'
 
 const IMAGES = '/projects/figures'
 
-function useSeen(ref) {
+function useSeen(ref, threshold = 0.35) {
   const [seen, setSeen] = useState(typeof IntersectionObserver === 'undefined')
   useEffect(() => {
     if (seen) return
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setSeen(true)
-    }, { threshold: 0.35 })
+    }, { threshold })
     observer.observe(ref.current)
     return () => observer.disconnect()
-  }, [seen, ref])
+  }, [seen, ref, threshold])
   return seen
 }
 
@@ -39,15 +39,50 @@ function DetectionRace() {
   )
 }
 
-function ImageWipe({ before, after, start, label }) {
-  const [position, setPosition] = useState(start)
+const SWEEP_MS = 2400
+const SWEEP_END = 76
+
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
+
+// Sweeps from left to right once the picture is reached, until the visitor takes over.
+function useSweep(ref) {
+  const reducedMotion = useReducedMotion()
+  const seen = useSeen(ref, 0.6)
+  const [position, setPosition] = useState(reducedMotion ? SWEEP_END : 0)
+  const [isSweeping, setIsSweeping] = useState(!reducedMotion)
+
+  useEffect(() => {
+    if (!seen || !isSweeping) return
+    let frame
+    let startTime
+    const step = (now) => {
+      startTime ??= now
+      const progress = Math.min(1, (now - startTime) / SWEEP_MS)
+      setPosition(SWEEP_END * easeInOut(progress))
+      if (progress < 1) frame = requestAnimationFrame(step)
+      else setIsSweeping(false)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [seen, isSweeping])
+
+  const moveTo = (next) => {
+    setIsSweeping(false)
+    setPosition(next)
+  }
+  return [position, moveTo]
+}
+
+function ImageWipe({ before, after, label }) {
+  const ref = useRef(null)
+  const [position, moveTo] = useSweep(ref)
   return (
-    <div className="pf-wipe" style={{ '--wipe': `${position}%` }}>
+    <div ref={ref} className="pf-wipe" style={{ '--wipe': `${position}%` }}>
       <img src={`${IMAGES}/${before.image}`} alt={before.alt} />
       <img className="pf-wipe__after" src={`${IMAGES}/${after.image}`} alt={after.alt} />
-      <span>{before.label}</span>
       <span>{after.label}</span>
-      <input type="range" min="0" max="100" value={position} aria-label={label} onChange={(event) => setPosition(Number(event.target.value))} />
+      <span>{before.label}</span>
+      <input type="range" min="0" max="100" value={Math.round(position)} aria-label={label} onChange={(event) => moveTo(Number(event.target.value))} />
     </div>
   )
 }
@@ -55,7 +90,6 @@ function ImageWipe({ before, after, start, label }) {
 function Cutout() {
   return (
     <ImageWipe
-      start={24}
       label="Compare the photo with its background removed"
       before={{ image: 'photo.jpg', label: 'Original', alt: 'A puppy sitting on a forest path' }}
       after={{ image: 'photo-cutout.jpg', label: 'Background removed', alt: 'The same puppy with the forest removed' }}
@@ -66,11 +100,19 @@ function Cutout() {
 function XrayHeatmap() {
   return (
     <ImageWipe
-      start={16}
       label="Compare the chest X-ray with the model heatmap"
       before={{ image: 'xray.jpg', label: 'X-ray', alt: 'A chest X-ray' }}
       after={{ image: 'xray-heatmap.jpg', label: 'What the model looked at', alt: 'The same X-ray with a heatmap over one lung' }}
     />
+  )
+}
+
+function EchelonAward() {
+  return (
+    <figure className="pf-photo">
+      <img src={`${IMAGES}/echelon-award.webp`} width="1040" height="696" loading="lazy" alt="Aaryan on stage at Echelon Singapore, accepting a winner’s card from a sponsor" />
+      <figcaption>Accepting one of the sponsor prizes on stage.</figcaption>
+    </figure>
   )
 }
 
@@ -214,6 +256,7 @@ const FIGURES = {
   approval: ApprovalGate,
   papers: PaperReview,
   adaptPipeline: AdaptPipeline,
+  echelonAward: EchelonAward,
   decision: DecisionHistory,
   xray: XrayHeatmap,
 }

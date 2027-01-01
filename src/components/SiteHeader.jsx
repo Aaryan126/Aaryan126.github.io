@@ -38,7 +38,7 @@ function useCurrentSection(pathname) {
   return current
 }
 
-export default function SiteHeader({ onDesktopMode }) {
+export default function SiteHeader() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const current = useCurrentSection(pathname)
@@ -63,7 +63,6 @@ export default function SiteHeader({ onDesktopMode }) {
             <button key={id} type="button" aria-current={id === current ? 'true' : undefined} onClick={() => goToSection(id)}>{nav}</button>
           ))}
         </nav>
-        {onDesktopMode && <button type="button" className="pf-os-button" onClick={onDesktopMode}>AaryanOS</button>}
         <ThemeToggle />
       </div>
     </header>

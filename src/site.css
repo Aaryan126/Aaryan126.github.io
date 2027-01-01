@@ -179,7 +179,6 @@ textarea {
 }
 
 .pf-nav button,
-.pf-os-button,
 .pf-icon-button {
   min-height: 44px;
   padding: 0 12px;
@@ -191,7 +190,6 @@ textarea {
 }
 
 .pf-nav button:hover,
-.pf-os-button:hover,
 .pf-icon-button:hover {
   text-decoration: underline;
 }
@@ -199,10 +197,6 @@ textarea {
 .pf-nav button[aria-current] {
   background: var(--pf-accent);
   color: var(--pf-accent-ink);
-}
-
-.pf-os-button {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent);
 }
 
 .pf-icon-button {
@@ -357,6 +351,25 @@ textarea {
   line-height: 1.15;
 }
 
+.pf-awards {
+  display: grid;
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.pf-awards h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.pf-awards p {
+  max-width: 60ch;
+}
+
+.pf-awards h4 + p {
+  font-weight: 600;
+}
+
 /* Figures take their colours from the section they sit in. */
 .pf-figure {
   --pf-fill: color-mix(in srgb, currentColor 12%, transparent);
@@ -495,7 +508,7 @@ textarea {
 .pf-wipe__after {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 0 0 var(--wipe));
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
 }
 
 .pf-wipe::after {
@@ -537,6 +550,17 @@ textarea {
 .pf-wipe:has(:focus-visible) {
   outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+.pf-photo {
+  max-width: 520px;
+}
+
+.pf-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 
 .pf-diagram {
@@ -808,10 +832,8 @@ textarea {
   gap: 20px;
 }
 
-.pf-next nav :is(a, button) {
+.pf-next nav a {
   padding-block: 10px;
-  border: 0;
-  background: none;
   text-decoration: underline;
 }
 
@@ -890,47 +912,6 @@ textarea {
   text-underline-offset: 8px;
 }
 
-/* App shell: loading state and the AaryanOS notice */
-.pf-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  background: #10131f;
-  color: #f1f3f6;
-}
-
-.pf-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 5000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgb(7 8 11 / 72%);
-}
-
-.pf-dialog {
-  width: min(520px, 100%);
-  padding: 32px;
-  border-radius: 10px;
-  background: var(--pf-bg);
-  color: var(--pf-ink);
-}
-
-.pf-dialog h2 {
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-}
-
-.pf-dialog p {
-  margin-block: 16px 24px;
-  line-height: 1.5;
-}
-
 @media (max-width: 1000px) {
   .pf-mark span {
     display: none;
@@ -938,7 +919,6 @@ textarea {
 }
 
 @media (max-width: 820px) {
-  .pf-os-button,
   .pf-mark {
     display: none;
   }

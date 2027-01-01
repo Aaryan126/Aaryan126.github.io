@@ -69,7 +69,7 @@ function Background() {
   )
 }
 
-function Next({ onDesktopMode }) {
+function Next() {
   return (
     <section id="next" className="pf-next pf-tone-blue">
       <div className="pf-shell">
@@ -83,7 +83,6 @@ function Next({ onDesktopMode }) {
           <nav aria-label="Elsewhere">
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <button type="button" onClick={onDesktopMode}>AaryanOS</button>
           </nav>
         </footer>
       </div>
@@ -91,7 +90,7 @@ function Next({ onDesktopMode }) {
   )
 }
 
-export default function PortfolioSite({ onDesktopMode }) {
+export default function PortfolioSite() {
   const location = useLocation()
   useSignals()
 
@@ -106,7 +105,7 @@ export default function PortfolioSite({ onDesktopMode }) {
 
   return (
     <div className="pf-site">
-      <SiteHeader onDesktopMode={onDesktopMode} />
+      <SiteHeader />
       <main>
         <Hero />
         {claims.map((claim, i) => (
@@ -122,7 +121,7 @@ export default function PortfolioSite({ onDesktopMode }) {
         </section>
         <ClaimCheck />
         <SignalEdge from="pale" to="blue" seed={6} />
-        <Next onDesktopMode={onDesktopMode} />
+        <Next />
       </main>
     </div>
   )

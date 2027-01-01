@@ -30,7 +30,7 @@ describe('portfolio content', () => {
   })
 
   it('preserves the complete portfolio evidence set', () => {
-    expect(projects).toHaveLength(9)
+    expect(projects).toHaveLength(8)
     expect(credentials).toHaveLength(7)
     expect(profile.email).toBe('aaryan.kandiah@u.nus.edu')
   })

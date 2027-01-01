@@ -1,6 +1,6 @@
 # Aaryan Kandiah — Portfolio
 
-A design-first portfolio covering interaction design, responsible AI, and product engineering. The main experience is an editorial case-study site; AaryanOS is an optional interactive desktop playground.
+A design-first portfolio covering interaction design, responsible AI, and product engineering.
 
 ## Local development
 
@@ -21,7 +21,7 @@ npm run build
 
 ## Content model
 
-Portfolio facts and project case studies are maintained in `src/data/portfolio.js`. Both the main site and AaryanOS consume the shared project records so outcomes, links, and descriptions stay consistent.
+Portfolio facts and project case studies are maintained in `src/data/portfolio.js`.
 
 ## Deployment
 
