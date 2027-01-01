@@ -7,9 +7,10 @@ export const profile = {
   email: 'aaryan.kandiah@u.nus.edu',
   location: 'Singapore',
   github: 'https://github.com/Aaryan126',
-  linkedin: 'https://www.linkedin.com/in/aaryan-kandiah-b2a719213',
+  linkedin: 'https://www.linkedin.com/in/aaryan-kandiah/',
   resumePdf: '/Aaryan_Kandiah_Resume.pdf',
-  resumeDocx: '/Aaryan_Kandiah_Resume.docx',
+  resumeFileName: 'Aaryan_Kandiah_Resume.pdf',
+  availability: 'Open to 2027 internships and full-time opportunities',
 }
 
 export const projects = [
@@ -199,7 +200,7 @@ export const projects = [
     image: '/projects/research-orchestration.webp',
     year: '2026',
     summary:
-      'Three specialized agents automate literature review and cross-verify claims across academic papers using Elasticsearch and ES|QL.',
+      'Three specialized agents automate literature review and claim verification across ~200 papers, retrieving evidence from ~5,000 indexed chunks in Elasticsearch.',
     outcome: 'Search, synthesis, review, and verification in one workflow',
     tech: ['Elastic Agent Builder', 'Elasticsearch', 'ES|QL', 'FastAPI', 'React', 'MCP'],
     link: 'https://github.com/Aaryan126/Research_Agent',
@@ -226,8 +227,8 @@ export const projects = [
     image: '/projects/CXR_Classification.webp',
     year: '2025',
     summary:
-      'A multi-label DenseNet model for thoracic abnormalities with Grad-CAM visual explanations for clinical interpretability.',
-    outcome: '0.845 AUC score',
+      'A modified DenseNet-121 that detects 14 thoracic abnormalities from ~112k X-ray images, with Grad-CAM showing which image regions drove each prediction.',
+    outcome: '0.845 average AUC · 15% fewer false negatives',
     tech: ['PyTorch', 'DenseNet', 'Explainable AI', 'Grad-CAM'],
     link: 'https://github.com/Aaryan126/FYP_Website',
   },
@@ -261,16 +262,22 @@ export const projects = [
 
 export const experiences = [
   {
-    period: '2025 to present',
+    period: 'May 2025 to Apr 2026',
     title: 'AI Innovation Engineer Intern',
     company: 'Univers',
     location: 'Singapore',
     summary:
-      'Built an agentic HVAC platform serving seven clients, shipped across Java and React systems processing about one million daily data points per client, and reduced incident-response time by 40%.',
-    skills: ['Agentic AI', 'RAG', 'Product delivery', 'React', 'FastAPI'],
+      'Spent a year shipping AI agents, on-premises LLM deployments, and anomaly monitoring for clients.',
+    highlights: [
+      'Built a real-time anomaly monitoring service that cut detection time from ~30 to ~2 minutes, with alert thresholds calibrated on labelled historical incidents.',
+      'Built a full-stack agentic AI platform with a RAG pipeline that answers technical HVAC queries, cutting turnaround time by ~25%.',
+      'Developed backend APIs and data dashboards for 8 clients concurrently, reducing load time by 20%.',
+      'Deployed 2 on-premises AI solutions with locally hosted LLMs, keeping client data fully on-site.',
+    ],
+    skills: ['Python', 'Java', 'TypeScript', 'RAG', 'Docker', 'Linux'],
   },
   {
-    period: '2023',
+    period: 'May to Jul 2023',
     title: 'Technology Audit Services Intern',
     company: 'Manulife Singapore',
     location: 'Singapore',
@@ -279,6 +286,16 @@ export const experiences = [
     skills: ['Audit', 'Evidence review', 'Python', 'Data analysis'],
   },
 ]
+
+export const research = {
+  period: 'Jan 2027 to Dec 2027 (expected)',
+  title: 'Master’s Dissertation',
+  company: 'NUS WING Research Group',
+  location: 'Singapore',
+  summary:
+    'Just getting started: tracing and mitigating user influence in fact-checking search agents, supervised by Dr. Cheng Xu and Prof. Min-Yen Kan. I’m studying how a user’s beliefs sway what an agent searches for, which evidence it trusts, and when it commits to a verdict.',
+  skills: ['Reinforcement learning', 'PyTorch', 'Python'],
+}
 
 export const credentials = [
   'AWS Certified AI Practitioner',

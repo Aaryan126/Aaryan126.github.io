@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
 import { credentials, experiences, profile, projects } from './portfolio'
 
 describe('portfolio content', () => {
@@ -32,5 +33,10 @@ describe('portfolio content', () => {
     expect(experiences).toHaveLength(2)
     expect(credentials).toHaveLength(7)
     expect(profile.email).toBe('aaryan.kandiah@u.nus.edu')
+  })
+
+  it('serves the resume under its download name', () => {
+    expect(profile.resumePdf).toBe(`/${profile.resumeFileName}`)
+    expect(existsSync(`public${profile.resumePdf}`)).toBe(true)
   })
 })

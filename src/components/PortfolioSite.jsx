@@ -8,6 +8,7 @@ import {
   experiences,
   profile,
   projects,
+  research,
   tools,
 } from '../data/portfolio'
 
@@ -157,6 +158,27 @@ function SectionHeading({ eyebrow, title, copy }) {
   )
 }
 
+function ExperienceRow({ entry }) {
+  return (
+    <article className="pf-experience-row">
+      <p className="pf-mono">{entry.period}</p>
+      <div>
+        <h3>{entry.title}</h3>
+        <p className="pf-experience-row__company">{entry.company} · {entry.location}</p>
+        <p>{entry.summary}</p>
+        {entry.highlights && (
+          <ul className="pf-experience-row__highlights">
+            {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
+        )}
+        <div className="pf-chip-list">
+          {entry.skills.map((skill) => <span key={skill}>{skill}</span>)}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default function PortfolioSite({ onDesktopMode }) {
   const location = useLocation()
   const featured = projects.filter((project) => project.featured)
@@ -180,7 +202,7 @@ export default function PortfolioSite({ onDesktopMode }) {
         <section className="pf-hero" aria-labelledby="hero-title">
           <div className="pf-hero__grid" aria-hidden="true" />
           <div className="pf-shell pf-hero__inner">
-            <p className="pf-eyebrow">{profile.eyebrow}</p>
+            <p className="pf-eyebrow">{profile.eyebrow} · {profile.availability}</p>
             <h1 id="hero-title">{profile.headline}</h1>
             <div className="pf-hero__footer">
               <p>{profile.introduction}</p>
@@ -188,7 +210,7 @@ export default function PortfolioSite({ onDesktopMode }) {
                 <button type="button" className="pf-primary-link" onClick={() => goTo('work')}>
                   <span>View selected work</span> <ActionArrow />
                 </button>
-                <a className="pf-secondary-link" href={profile.resumePdf} target="_blank" rel="noreferrer">
+                <a className="pf-secondary-link" href={profile.resumePdf} download={profile.resumeFileName}>
                   <span>Resume</span> <ActionArrow diagonal />
                 </a>
                 <button type="button" className="pf-secondary-link" onClick={onDesktopMode}>
@@ -240,28 +262,19 @@ export default function PortfolioSite({ onDesktopMode }) {
             <SectionHeading
               eyebrow="03 / Experience"
               title="Software built for real users."
-              copy="Professional experience, shipped software, and measurable outcomes under real-world constraints."
+              copy="Professional experience, research, and measurable outcomes under real-world constraints."
             />
             <div className="pf-evidence__layout">
               <div className="pf-experience-list">
                 {experiences.map((experience) => (
-                  <article key={`${experience.company}-${experience.period}`} className="pf-experience-row">
-                    <p className="pf-mono">{experience.period}</p>
-                    <div>
-                      <h3>{experience.title}</h3>
-                      <p className="pf-experience-row__company">{experience.company} · {experience.location}</p>
-                      <p>{experience.summary}</p>
-                      <div className="pf-chip-list">
-                        {experience.skills.map((skill) => <span key={skill}>{skill}</span>)}
-                      </div>
-                    </div>
-                  </article>
+                  <ExperienceRow key={`${experience.company}-${experience.period}`} entry={experience} />
                 ))}
+                <ExperienceRow entry={research} />
               </div>
               <aside className="pf-recognition" aria-label="Recognition and education">
                 <div className="pf-recognition__metric">
-                  <strong>2×</strong>
-                  <span>first-place competition wins</span>
+                  <strong>3×</strong>
+                  <span>hackathon winner: two 1st places and a 1st runner-up</span>
                 </div>
                 <div className="pf-recognition__metric">
                   <strong>200+</strong>
@@ -270,9 +283,9 @@ export default function PortfolioSite({ onDesktopMode }) {
                 <div className="pf-recognition__education">
                   <p className="pf-kicker">Education</p>
                   <h3>National University of Singapore</h3>
-                  <p>Master of Computing, Artificial Intelligence · commencing August 2026</p>
+                  <p>Master of Computing (Artificial Intelligence) · Aug 2026 to Dec 2027 (expected)</p>
                   <h3>Nanyang Technological University</h3>
-                  <p>B.Eng Electrical & Electronic Engineering · Honours (Distinction)</p>
+                  <p>B.Eng Electrical & Electronic Engineering · Honours (Distinction) · Aug 2022 to Dec 2025</p>
                 </div>
               </aside>
             </div>
@@ -306,10 +319,10 @@ export default function PortfolioSite({ onDesktopMode }) {
             </div>
             <div className="pf-about__copy">
               <p>
-                I’m Aaryan, an AI engineer in Singapore and an incoming NUS Master of Computing student. My background spans agentic systems, computer vision, data products, and production software.
+                I’m Aaryan, an AI engineer in Singapore and a Master of Computing (AI) student at NUS. My background spans agentic systems, computer vision, data products, and production software.
               </p>
               <p>
-                I’m interested in AI engineering, software engineering, and forward-deployed engineering roles: working with users to understand a problem, integrate the right systems, and carry a solution through delivery.
+                I’m looking for a 2027 internship or a full-time opportunity in AI engineering, software engineering, or forward-deployed engineering: working with users to understand a problem, integrate the right systems, and carry a solution through delivery.
               </p>
               <div className="pf-tools" aria-label="Capabilities and tools">
                 {tools.map((tool) => <span key={tool}>{tool}</span>)}
@@ -348,7 +361,7 @@ export default function PortfolioSite({ onDesktopMode }) {
 
         <section id="contact" className="pf-contact">
           <div className="pf-shell">
-            <p className="pf-eyebrow">Open to AI, software, and forward-deployed engineering roles</p>
+            <p className="pf-eyebrow">{profile.availability}</p>
             <h2>Building AI that needs to work in the real world?</h2>
             <a className="pf-contact__email" href={`mailto:${profile.email}`}>
               {profile.email} <Arrow diagonal />
@@ -358,7 +371,7 @@ export default function PortfolioSite({ onDesktopMode }) {
               <div>
                 <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a>
-                <a href={profile.resumePdf} target="_blank" rel="noreferrer">Resume <Arrow diagonal /></a>
+                <a href={profile.resumePdf} download={profile.resumeFileName}>Resume <Arrow diagonal /></a>
               </div>
             </div>
           </div>

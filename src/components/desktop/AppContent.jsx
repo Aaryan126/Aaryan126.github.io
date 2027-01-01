@@ -2,7 +2,9 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { projects as portfolioProjects, profile } from '../../data/portfolio'
 
 const PROJECTS = portfolioProjects.map((project) => ({
+  slug: project.slug,
   title: project.title,
+  outcome: project.outcome,
   subtitle: project.subtitle,
   image: project.image,
   description: project.summary,
@@ -76,12 +78,12 @@ function AboutApp() {
           </div>
 
           <div className="contacts-field">
-            <span className="contacts-label">company</span>
-            <span className="contacts-value">Univers</span>
+            <span className="contacts-label">studying</span>
+            <span className="contacts-value">Master of Computing (AI), NUS</span>
           </div>
           <div className="contacts-field">
-            <span className="contacts-label">title</span>
-            <span className="contacts-value">AI Innovation Engineer Intern</span>
+            <span className="contacts-label">previously</span>
+            <span className="contacts-value">AI Innovation Engineer Intern, Univers</span>
           </div>
           <div className="contacts-divider" />
 
@@ -95,7 +97,7 @@ function AboutApp() {
           </div>
           <div className="contacts-field">
             <span className="contacts-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/aaryan-kandiah-b2a719213" target="_blank" rel="noopener noreferrer" className="contacts-value contacts-link">aaryan-kandiah</a>
+            <a href="https://www.linkedin.com/in/aaryan-kandiah/" target="_blank" rel="noopener noreferrer" className="contacts-value contacts-link">aaryan-kandiah</a>
           </div>
           <div className="contacts-divider" />
 
@@ -108,8 +110,8 @@ function AboutApp() {
             <span className="contacts-value">B.Eng EEE, NTU (Honours, Distinction)</span>
           </div>
           <div className="contacts-field">
-            <span className="contacts-label">postgrad</span>
-            <span className="contacts-value">NUS, commencing Aug 2026</span>
+            <span className="contacts-label">open to</span>
+            <span className="contacts-value">2027 internships and full-time opportunities</span>
           </div>
           <div className="contacts-divider" />
 
@@ -146,7 +148,7 @@ const SAFARI_PAGES = {
     label: 'GitHub',
   },
   linkedin: {
-    url: 'https://www.linkedin.com/in/aaryan-kandiah-b2a719213',
+    url: 'https://www.linkedin.com/in/aaryan-kandiah/',
     label: 'LinkedIn',
   },
   alphadrop: {
@@ -220,22 +222,22 @@ function LinkedInPage() {
       <div className="li-profile">
         <div className="li-avatar">AK</div>
         <div className="li-name">Aaryan Kandiah</div>
-        <div className="li-headline">AI & Software Engineer | Building Agentic AI Systems at Univers</div>
+        <div className="li-headline">AI Engineer | Master of Computing (AI) at NUS | Ex-Univers</div>
         <div className="li-location">Singapore</div>
         <div className="li-connections">NTU, NUS</div>
-        <a href="https://www.linkedin.com/in/aaryan-kandiah-b2a719213" target="_blank" rel="noopener noreferrer" className="li-connect-btn">
+        <a href="https://www.linkedin.com/in/aaryan-kandiah/" target="_blank" rel="noopener noreferrer" className="li-connect-btn">
           View on LinkedIn <i className="fas fa-external-link-alt"></i>
         </a>
       </div>
       <div className="li-section">
         <div className="li-section-title">About</div>
-        <p>Currently building agentic AI systems at Univers. Recent NTU graduate specializing in Data Analysis & Machine Learning. Interested in multi-agent pipelines, computer vision, and deep learning.</p>
+        <p>Master of Computing (AI) student at NUS who builds agentic systems and researches where they fail. Previously spent a year shipping AI agents and on-premises LLM deployments at Univers. Open to 2027 internships and full-time opportunities.</p>
       </div>
       <div className="li-section">
         <div className="li-section-title">Experience</div>
         <div className="li-exp-item">
           <div className="li-exp-role">AI Innovation Engineer Intern</div>
-          <div className="li-exp-co">Univers - May 2025 - Present</div>
+          <div className="li-exp-co">Univers - May 2025 - Apr 2026</div>
         </div>
         <div className="li-exp-item">
           <div className="li-exp-role">Technology Audit Services Intern</div>
@@ -489,22 +491,22 @@ const DEFAULT_NOTES = [
   {
     id: 'univers',
     title: 'AI Innovation Engineer Intern',
-    date: '27 Mar 2025',
+    date: 'Apr 2026',
     preview: 'Univers - Singapore',
     body: `AI Innovation Engineer Intern
-Univers | May 2025 - Present | Singapore
+Univers | May 2025 - Apr 2026 | Singapore
 
-Developed enterprise AI Systems for HVAC Optimization serving 7 clients, spanning agentic AI architecture, full-stack integration and production deployments.
+Developed enterprise AI Systems for HVAC Optimization serving 8 clients, spanning agentic AI architecture, full-stack integration and production deployments.
 
 AI Agentic HVAC System Development:
-- Built a full-stack HVAC AI Agentic Platform to help GTM and Engineering teams understand, optimize, and make decisions on complex HVAC systems, increasing GTM team productivity by ~25%.
+- Built a full-stack HVAC AI Agentic Platform to help GTM and Engineering teams understand, optimize, and make decisions on complex HVAC systems, cutting turnaround time on technical queries by ~25%.
 - Developed an AI agent with RAG architecture, VectorDB, and integration of HVAC knowledge bases.
 - Enabled multi-modal AI outputs: context-aware HVAC optimization recommendations, mermaid diagrams, and Google Maps location intelligence.
 - Built AI-powered sales enablement tools, including: Excel auto-completion, AI-driven document synthesis, and intelligent building filtration engine.
 - Designed role-based AI reasoning for GTM teams, engineers, and management.
 
 Dashboard Development & Optimization:
-- Shipped features and debugged critical data streaming across Java backend and React/TypeScript frontend systems serving 7 clients, processing ~1M data points daily per client across 300+ sensor streams.
+- Shipped features and debugged critical data streaming across Java backend and React/TypeScript frontend systems serving 8 clients, processing ~1M data points daily per client across 300+ sensor streams.
 - Implemented AI-driven capabilities including real-time retrieval of building data, enabling natural language queries.
 - Diagnosed critical backend API endpoints, remediating frontend design, and ensuring reliable data synchronization across databases, Java backend services and React frontend systems.
 - Delivered end-to-end AI dashboard functionality, connecting databases, backend, and frontend to enable intelligent and actionable building management insights.
@@ -513,7 +515,8 @@ On-Prem Deployment:
 - Delivered 2 on-premise AI solutions for clients, configuring and deploying AI dashboard environments with local LLM hosting on dedicated hardware.
 
 HVAC Monitoring Service:
-- Built an internal monitoring platform to detect bugs and data issues across client-facing dashboards, with automated notifications to engineering team for rapid incident response, reducing incident response time by 40%.
+- Built an internal monitoring platform to detect bugs and data issues across client-facing dashboards, with automated email alerts to the engineering team, cutting detection time from ~30 to ~2 minutes.
+- Calibrated alert thresholds on labelled historical incidents to balance missed incidents against false alarms.
 
 Skills: Agentic AI, RAG, Python, FastAPI, React, TypeScript, Java, Google Cloud`,
   },
@@ -836,28 +839,24 @@ const TERMINAL_COMMANDS = {
     '\x1b[1mAaryan Kandiah\x1b[0m',
     'AI & Software Engineer',
     '',
-    'Currently building agentic AI systems at Univers.',
+    'Master of Computing (AI) student at NUS.',
+    'Previously AI Innovation Engineer Intern at Univers.',
     'NTU graduate (B.Eng EEE, Honours Distinction).',
-    'Starting postgraduate studies at NUS, Aug 2026.',
+    'Open to 2027 internships and full-time opportunities.',
     '',
     'Interests: ML, Agentic AI, Computer Vision, Deep Learning',
   ],
   projects: () => [
-    '\x1b[1mProjects (12 total)\x1b[0m',
+    `\x1b[1mProjects (${PROJECTS.length} total)\x1b[0m`,
     '',
-    '  1. Research Orchestration System  - Multi-agent research platform',
-    '  2. AlphaDrop                      - Chrome extension (150+ users)',
-    '  3. Spotify History Visualizer     - Interactive data dashboard',
-    '  4. Chest X-Ray Classification     - Deep learning, AUC: 0.845',
-    '  5. Ship Navigation System         - Path planning with A*/DWA',
-    '  6. Brain Tumor Detection          - CV classification, 94.35% acc',
+    ...PROJECTS.map((project, index) => `  ${index + 1}. ${project.title} - ${project.outcome}`),
   ],
   experience: () => [
     '\x1b[1mAI Innovation Engineer Intern\x1b[0m @ Univers',
-    'May 2025 - Present | Singapore',
-    '  - Built AI Agentic Platform for HVAC, serving 7 clients',
+    'May 2025 - Apr 2026 | Singapore',
+    '  - Built AI Agentic Platform for HVAC, dashboards for 8 clients',
     '  - RAG-based agents, ~1M data points/day, 300+ sensors',
-    '  - GTM productivity +25%, incident response -40%',
+    '  - Query turnaround -25%, detection time ~30 to ~2 min',
     '',
     '\x1b[1mTechnology Audit Services Intern\x1b[0m @ Manulife Singapore',
     'May - Jul 2023 | Singapore',
@@ -869,7 +868,7 @@ const TERMINAL_COMMANDS = {
     '',
     `  Email:    ${profile.email}`,
     '  GitHub:   github.com/Aaryan126',
-    '  LinkedIn: linkedin.com/in/aaryan-kandiah-b2a719213',
+    '  LinkedIn: linkedin.com/in/aaryan-kandiah',
     '  Location: Singapore',
   ],
   certifications: () => [
@@ -892,8 +891,9 @@ const TERMINAL_COMMANDS = {
     '  Honours (Distinction) | Dec 2025',
     '',
     '  \x1b[1mNational University of Singapore (NUS)\x1b[0m',
-    '  Postgraduate Studies',
-    '  Commencing Aug 2026',
+    '  Master of Computing (Artificial Intelligence)',
+    '  Aug 2026 - Dec 2027 (expected)',
+    '  Dissertation: user influence in fact-checking search agents',
   ],
   goals: () => [
     '\x1b[1mFocus Areas & Goals\x1b[0m',
@@ -910,13 +910,13 @@ const TERMINAL_COMMANDS = {
   stats: () => [
     '\x1b[1mKey Stats\x1b[0m',
     '',
-    '  Projects completed ........... 12',
-    '  Clients served ............... 7+',
+    `  Projects completed ........... ${PROJECTS.length}`,
+    '  Clients served ............... 8',
     '  Data points processed/day .... ~1,000,000',
     '  Sensor streams managed ....... 300+',
-    '  Chrome extension users ....... 150+',
-    '  GTM productivity gain ........ +25%',
-    '  Incident response reduction .. -40%',
+    '  Chrome extension users ....... 200+',
+    '  Query turnaround time ........ -25%',
+    '  Anomaly detection time ....... ~30 to ~2 min',
     '  Best model AUC .............. 0.845',
     '  Best classification acc ...... 94.35%',
     '  Certifications .............. 7',
@@ -940,15 +940,15 @@ const TERMINAL_COMMANDS = {
     '\x1b[1mLinks\x1b[0m',
     '',
     '  GitHub:   https://github.com/Aaryan126',
-    '  LinkedIn: https://www.linkedin.com/in/aaryan-kandiah-b2a719213',
+    '  LinkedIn: https://www.linkedin.com/in/aaryan-kandiah/',
     `  Email:    mailto:${profile.email}`,
-    '  Resume:   Type "open resume.docx" to download',
+    '  Resume:   Type "open resume.pdf" to download',
   ],
   whoami: () => ['aaryan'],
   pwd: () => ['/Users/aaryan'],
   ls: () => [
     'about.txt    certifications.txt  contact.txt',
-    'projects/    resume.docx         skills.txt',
+    'projects/    resume.pdf          skills.txt',
     'hobbies.txt  goals.txt           education.txt',
   ],
   tree: () => [
@@ -959,17 +959,12 @@ const TERMINAL_COMMANDS = {
     '|-- education.txt',
     '|-- goals.txt',
     '|-- hobbies.txt',
-    '|-- resume.docx',
+    '|-- resume.pdf',
     '|-- skills.txt',
     '|-- projects/',
-    '|   |-- research-orchestration/',
-    '|   |-- alphadrop/',
-    '|   |-- spotify-visualizer/',
-    '|   |-- chest-xray-classification/',
-    '|   |-- ship-navigation/',
-    '|   |-- brain-tumor-detection/',
+    ...PROJECTS.map((project) => `|   |-- ${project.slug}/`),
     '',
-    '6 directories, 8 files',
+    `${PROJECTS.length + 1} directories, 8 files`,
   ],
   htop: () => [
     '\x1b[1m  PID  USER     CPU%  MEM%  COMMAND\x1b[0m',
@@ -1007,20 +1002,24 @@ const TERMINAL_COMMANDS = {
     '14 packages installed',
   ],
   'git log': () => [
-    '\x1b[1mcommit a3f8d2e\x1b[0m (HEAD -> career)',
-    'Date: May 2025',
-    '  Started as AI Innovation Engineer Intern @ Univers',
+    '\x1b[1mcommit c4d9e1f\x1b[0m (HEAD -> career)',
+    'Date: Aug 2026',
+    '  Started Master of Computing (AI) @ NUS',
     '',
     '\x1b[1mcommit 7b2c1a9\x1b[0m',
     'Date: Dec 2025',
     '  Graduated NTU - B.Eng EEE (Honours, Distinction)',
     '',
     '\x1b[1mcommit e5f4d8c\x1b[0m',
-    'Date: 2024',
-    '  Built AlphaDrop - 150+ users on Chrome Web Store',
+    'Date: 2025',
+    '  Built AlphaDrop - 200+ users on Chrome Web Store',
+    '',
+    '\x1b[1mcommit a3f8d2e\x1b[0m',
+    'Date: May 2025',
+    '  Started as AI Innovation Engineer Intern @ Univers',
     '',
     '\x1b[1mcommit 9a1b3f7\x1b[0m',
-    'Date: 2024',
+    'Date: 2025',
     '  Completed Chest X-Ray Classification (AUC: 0.845)',
     '',
     '\x1b[1mcommit 2d6e8a4\x1b[0m',
@@ -1028,7 +1027,7 @@ const TERMINAL_COMMANDS = {
     '  Tech Audit Intern @ Manulife Singapore',
     '',
     '\x1b[1mcommit 1c3d5b2\x1b[0m',
-    'Date: 2021',
+    'Date: Aug 2022',
     '  Enrolled at NTU - Electrical & Electronic Engineering',
   ],
   'man aaryan': () => [
@@ -1044,12 +1043,12 @@ const TERMINAL_COMMANDS = {
     '\x1b[1mDESCRIPTION\x1b[0m',
     '       Full-stack AI engineer specializing in agentic systems,',
     '       computer vision, and machine learning pipelines.',
-    '       Processes ~1M data points daily. Serves 7+ clients.',
+    '       Processed ~1M data points daily. Served 8 clients.',
     '       Fueled by coffee and curiosity.',
     '',
     '\x1b[1mOPTIONS\x1b[0m',
     '       --skill python,pytorch,react,fastapi,docker',
-    '       --education NTU (B.Eng EEE), NUS (Postgrad)',
+    '       --education NTU (B.Eng EEE), NUS (M.Comp AI)',
     '       --certs 7 (AWS, Google, IBM, DeepLearning.AI, ...)',
     '       --mode  build | research | deploy | debug',
     '',
@@ -1062,7 +1061,7 @@ const TERMINAL_COMMANDS = {
     '       Known to mass-refactor at 2am.',
     '',
     '\x1b[1mSEE ALSO\x1b[0m',
-    '       github.com/Aaryan126, linkedin.com/in/aaryan-kandiah-b2a719213',
+    '       github.com/Aaryan126, linkedin.com/in/aaryan-kandiah',
     '',
   ],
   joke: () => {
@@ -1171,11 +1170,11 @@ const TERMINAL_COMMANDS = {
     '',
     '  {',
     '    "name": "Aaryan Kandiah",',
-    '    "status": "Building agentic AI systems",',
-    '    "role": "AI Innovation Engineer Intern",',
-    '    "company": "Univers",',
+    '    "status": "Master of Computing (AI) student at NUS",',
+    '    "role": "AI Engineer",',
+    '    "previously": "AI Innovation Engineer Intern, Univers",',
     '    "location": "Singapore",',
-    '    "available_for": ["collaborations", "opportunities", "coffee"],',
+    '    "available_for": ["2027 internships", "full-time roles", "coffee"],',
     '    "response_time": "< 24h",',
     '    "uptime": "99.9%",',
     '    "coffee_consumed_today": 3',
@@ -1189,13 +1188,13 @@ const TERMINAL_COMMANDS = {
     '               .OMMMMo           \x1b[1mOS:\x1b[0m macOS Sequoia',
     '               OMMM0,            \x1b[1mHost:\x1b[0m MacBook Pro',
     '     .;loddo:\' loolloddol;.      \x1b[1mRole:\x1b[0m AI & Software Engineer',
-    '   cKMMMMMMMMMMNWMMMMMMMMMM0:    \x1b[1mCompany:\x1b[0m Univers',
+    '   cKMMMMMMMMMMNWMMMMMMMMMM0:    \x1b[1mPreviously:\x1b[0m Univers',
     '  .KMMMMMMMMMMMMMMMMMMMMMMMWd.   \x1b[1mEducation:\x1b[0m NTU (B.Eng EEE)',
-    '  XMMMMMMMMMMMMMMMMMMMMMMMX.     \x1b[1mPostgrad:\x1b[0m NUS (Aug 2026)',
+    '  XMMMMMMMMMMMMMMMMMMMMMMMX.     \x1b[1mPostgrad:\x1b[0m NUS (M.Comp AI)',
     ' ;MMMMMMMMMMMMMMMMMMMMMMMM:      \x1b[1mSkills:\x1b[0m Python, PyTorch, React',
-    ' :MMMMMMMMMMMMMMMMMMMMMMMM:      \x1b[1mProjects:\x1b[0m 12',
+    ` :MMMMMMMMMMMMMMMMMMMMMMMM:      \x1b[1mProjects:\x1b[0m ${PROJECTS.length}`,
     ' .MMMMMMMMMMMMMMMMMMMMMMMMX.     \x1b[1mCerts:\x1b[0m 7',
-    '  kMMMMMMMMMMMMMMMMMMMMMMMMWd.   \x1b[1mClients:\x1b[0m 7+',
+    '  kMMMMMMMMMMMMMMMMMMMMMMMMWd.   \x1b[1mClients:\x1b[0m 8',
     '  .XMMMMMMMMMMMMMMMMMMMMMMMMMMk  \x1b[1mLocation:\x1b[0m Singapore',
     '   .XMMMMMMMMMMMMMMMMMMMMMMMMK.  ',
     '     kMMMMMMMMMMMMMMMMMMMMMMd    ',
@@ -1213,7 +1212,7 @@ const CAT_FILES = {
   'education.txt': TERMINAL_COMMANDS.education,
   'goals.txt': TERMINAL_COMMANDS.goals,
   'hobbies.txt': TERMINAL_COMMANDS.hobbies,
-  'resume.docx': () => ['[Binary file - use "open resume.docx" to download]'],
+  'resume.pdf': () => ['[Binary file - use "open resume.pdf" to download]'],
 }
 
 function renderTerminalLine(text) {
@@ -1288,8 +1287,8 @@ function TerminalApp() {
     if (trimmed.startsWith('open ') && trimmed.includes('resume')) {
       setHistory(prev => [...prev, promptLine, { type: 'output', lines: ['Opening resume...'] }])
       const link = document.createElement('a')
-      link.href = '/Aaryan_Kandiah_Resume.docx'
-      link.download = 'Aaryan_Kandiah_Resume.docx'
+      link.href = profile.resumePdf
+      link.download = profile.resumeFileName
       link.click()
       return
     }
@@ -1376,9 +1375,9 @@ const EMAILS = [
 
 Thanks for visiting my portfolio! I'm Aaryan Kandiah, an AI & Software Engineer based in Singapore.
 
-I'm currently building agentic AI systems at Univers, and I recently graduated from NTU with a B.Eng in Electrical & Electronic Engineering (Honours, Distinction), specializing in Data Analysis & Machine Learning.
+I'm a Master of Computing (AI) student at NUS. Before that, I spent a year building agentic AI systems at Univers and graduated from NTU with a B.Eng in Electrical & Electronic Engineering (Honours, Distinction), specializing in Data Analysis & Machine Learning.
 
-I'll be starting my postgraduate studies at NUS in August 2026.
+I'm open to 2027 internships and full-time opportunities.
 
 Feel free to explore around and reach out if you'd like to connect!
 
@@ -1421,13 +1420,13 @@ View all projects: github.com/Aaryan126`,
     body: `Work Experience:
 
 AI Innovation Engineer Intern - Univers
-May 2025 - Present | Singapore
+May 2025 - Apr 2026 | Singapore
 
-- Built a full-stack AI Agentic Platform for HVAC optimization serving 7 clients
+- Built a full-stack AI Agentic Platform for HVAC optimization and dashboards for 8 clients
 - Developed RAG-based AI agents with VectorDB and multi-modal outputs
-- Processing ~1M data points daily across 300+ sensor streams
-- Increased GTM team productivity by ~25%
-- Reduced incident response time by 40%
+- Processed ~1M data points daily across 300+ sensor streams
+- Cut turnaround time on technical queries by ~25%
+- Cut anomaly detection time from ~30 to ~2 minutes
 
 Technology Audit Services Intern - Manulife Singapore
 May - Jul 2023 | Singapore
@@ -1448,10 +1447,10 @@ May - Jul 2023 | Singapore
 
 Email: ${profile.email}
 GitHub: github.com/Aaryan126
-LinkedIn: linkedin.com/in/aaryan-kandiah-b2a719213
+LinkedIn: linkedin.com/in/aaryan-kandiah
 Location: Singapore
 
-I'm open to AI engineering, software engineering, and forward-deployed engineering opportunities.
+I'm open to 2027 internships and full-time opportunities in AI, software, and forward-deployed engineering.
 Don't hesitate to reach out!`,
     read: false,
   },
