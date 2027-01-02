@@ -34,7 +34,7 @@ function DetectionRace() {
           <i><b style={{ width: `${(minutes / 30) * 100}%`, transitionDuration: `${minutes * 90}ms` }} /></i>
         </div>
       ))}
-      <div className="pf-race__axis"><span>Issue starts</span><span>30 min</span></div>
+      <div className="pf-race__axis"><span>Wrong data appears</span><span>30 min</span></div>
     </div>
   )
 }
@@ -129,7 +129,7 @@ function AdaptPipeline() {
 }
 
 const QUESTIONS = [
-  { text: 'Are FKM straps BPA-free and safe for kids?', hasEvidence: true },
+  { text: 'Are your FKM rubber watch straps BPA-free and safe for kids?', hasEvidence: true },
   { text: 'Do you offer carbon-neutral shipping?', hasEvidence: false },
 ]
 
@@ -158,7 +158,7 @@ function ApprovalGate() {
         ))}
       </div>
       <ol className="pf-steps">
-        <li className={hasEvidence ? 'is-go' : 'is-stop'}><b>Evidence</b>{hasEvidence ? 'Found in the company’s documents' : 'Nothing in the documents'}</li>
+        <li className={hasEvidence ? 'is-go' : 'is-stop'}><b>Evidence</b>{hasEvidence ? 'Found in BOLDR’s documents' : 'Nothing in BOLDR’s documents'}</li>
         <li className={hasEvidence ? 'is-go' : ''}><b>Draft</b>{hasEvidence ? 'Written from that evidence' : 'Not written'}</li>
         <li className={hasEvidence ? tone : ''}><b>Person</b>{hasEvidence ? status : 'Gets the question'}</li>
       </ol>
@@ -167,7 +167,7 @@ function ApprovalGate() {
         {hasEvidence && result && <p>{result} Nothing reaches a customer without this step.</p>}
         {hasEvidence && !result && (
           <>
-            <p>You’re the support agent. Send the reply?</p>
+            <p>You’re on BOLDR’s support team. Send the reply?</p>
             <div className="pf-actions">
               <button type="button" className="pf-button" onClick={() => setReview('approved')}>Approve</button>
               <button type="button" className="pf-button pf-button--outline" onClick={() => setReview('rejected')}>Reject</button>
