@@ -8,29 +8,29 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
+// How long the logo's peak takes to rise in index.html, so quick loads still show it once.
+const PEAK_RISE_MS = 800
+
 // Dismiss loader after React render + fonts are ready
 function dismissLoader() {
   const loader = document.getElementById('loader')
   if (!loader) return
 
-  let finished = false
   const finish = () => {
-    if (finished) return
-    finished = true
-    window.clearTimeout(fallback)
     loader.remove()
     document.documentElement.classList.remove('no-transition')
   }
-  // Startup styles or browser settings can suppress transitionend entirely.
-  const fallback = window.setTimeout(finish, 550)
-  loader.addEventListener('transitionend', finish, { once: true })
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     finish()
     return
   }
 
-  loader.classList.add('fade-out')
+  const shownFor = performance.now() - Number(loader.dataset.start)
+  window.setTimeout(() => {
+    loader.classList.add('fade-out')
+    window.setTimeout(finish, 500)
+  }, Math.max(0, PEAK_RISE_MS - shownFor))
 }
 
 // Wait for fonts to finish loading, then dismiss

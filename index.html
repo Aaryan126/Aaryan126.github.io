@@ -30,34 +30,29 @@
         position: fixed;
         inset: 0;
         z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(255, 255, 255, 0.25);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        transition: opacity 0.5s ease, backdrop-filter 0.5s ease, -webkit-backdrop-filter 0.5s ease;
+        display: grid;
+        place-items: center;
+        background: #ffffff;
+        transition: opacity 0.5s ease;
       }
       [data-theme="dark"] #loader {
-        background: rgba(9, 9, 11, 0.25);
+        background: #15171b;
       }
       #loader.fade-out {
         opacity: 0;
-        backdrop-filter: blur(0px);
-        -webkit-backdrop-filter: blur(0px);
         pointer-events: none;
       }
-      #loader-logo {
-        width: 48px;
-        height: 48px;
-        color: #1f3fe0;
-        animation: spin 2.4s linear infinite;
+      #loader svg {
+        width: 92px;
+        height: 92px;
+        border-radius: 22%;
+        background: #c3cffb;
       }
-      [data-theme="dark"] #loader-logo {
-        color: #a9c8ff;
+      #loader.fade-out svg {
+        animation: loader-grow 0.5s ease forwards;
       }
-      @keyframes spin {
-        to { transform: rotate(360deg); }
+      @keyframes loader-grow {
+        to { transform: scale(1.25); }
       }
     </style>
 
@@ -69,8 +64,37 @@
   <body>
     <!-- Loading screen | visible immediately, hidden after app is ready -->
     <div id="loader">
-      <svg id="loader-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.0 5.4L12.5 5.4L13.0 5.5L13.5 5.5L14.1 5.2L14.9 4.6L16.0 3.8L16.8 3.6L17.1 4.5L17.0 5.8L16.8 6.8L16.9 7.4L17.2 7.9L17.5 8.3L17.7 8.7L17.9 9.1L18.2 9.6L18.5 10.0L19.1 10.4L20.4 10.7L22.1 11.2L23.0 12.0L22.1 12.8L20.4 13.3L19.1 13.6L18.5 14.0L18.2 14.4L17.9 14.9L17.7 15.3L17.5 15.7L17.2 16.1L16.9 16.6L16.8 17.2L17.0 18.3L17.3 19.7L17.0 20.7L16.1 20.4L14.9 19.5L14.1 18.8L13.5 18.6L13.0 18.5L12.5 18.6L12.0 18.6L11.5 18.6L11.0 18.6L10.5 18.6L9.8 19.0L8.8 20.2L7.4 21.6L6.2 22.0L6.0 20.8L6.5 18.9L7.0 17.4L7.0 16.6L6.8 16.1L6.5 15.7L6.3 15.3L6.1 14.9L5.8 14.4L5.6 14.0L5.0 13.6L3.8 13.2L2.3 12.7L1.5 12.0L2.3 11.3L3.8 10.8L5.0 10.4L5.6 10.0L5.8 9.6L6.1 9.1L6.3 8.7L6.5 8.3L6.8 7.9L7.1 7.4L7.1 6.8L6.9 5.6L6.6 4.1L6.9 3.2L7.9 3.4L9.0 4.4L9.9 5.2L10.5 5.4L11.0 5.5L11.5 5.4Z" stroke="currentColor" stroke-linejoin="round" /></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1f3fe0" d="M0 64L0 46L4 40L7 42L10 50L14 47L18 49L21 36L24 33L26 35L29 18L32 11L35 17L37 31L40 29L43 34L46 47L50 43L53 45L56 38L59 41L64 50L64 64Z" /></svg>
     </div>
+    <!-- The logo's noise starts flat, then its peak rises. src/main.jsx adds .fade-out once the site is ready. -->
+    <script>
+      (function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var loader = document.getElementById('loader');
+        var path = loader.querySelector('path');
+        var logo = path.getAttribute('d').match(/\d+ \d+/g).slice(1, -1).map(function(point) { return point.split(' ').map(Number); });
+        var start = performance.now();
+        var level = 0;
+        loader.dataset.start = start;
+
+        function restingHeight(x, time) {
+          return 46 + Math.sin(x * 0.9 + time * 7) * 2.5 + Math.sin(x * 2.3 - time * 11) * 2;
+        }
+
+        function draw(now) {
+          if (!loader.isConnected) return;
+          var time = Math.max(0, now - start) / 1000;
+          var isReady = loader.classList.contains('fade-out');
+          level = isReady ? level + (1 - level) * 0.2 : 0.5 - 0.5 * Math.cos(time / 1.6 * 2 * Math.PI);
+          path.setAttribute('d', 'M0 64' + logo.map(function(point) {
+            var y = restingHeight(point[0], time) * (1 - level) + point[1] * level;
+            return 'L' + point[0] + ' ' + y.toFixed(2);
+          }).join('') + 'L64 64Z');
+          requestAnimationFrame(draw);
+        }
+        draw(start);
+      })();
+    </script>
 
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
