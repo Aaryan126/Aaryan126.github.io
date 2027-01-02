@@ -122,7 +122,7 @@ const ADAPT_SUMMARY = 'How ADapt works: the advert, the market and the brief sha
   + 'The strategy drives the copy and the image, which make the localised ad.'
 
 const PLATFORM_SUMMARY = 'How live data reaches the client: the cooling controls send it to an edge device on site, '
-  + 'then to EnOS, then to the Spring Boot API on Kubernetes, and finally to the TypeScript web app.'
+  + 'then to EnOS, then to the Java Spring Boot API, and finally to the TypeScript web app.'
 
 function Diagram({ wide, tall, summary }) {
   return (
@@ -141,7 +141,7 @@ function PlatformLayers() {
   return (
     <div className="pf-platform">
       <Diagram wide={platformWide} tall={platformTall} summary={PLATFORM_SUMMARY} />
-      <small>Arrows show where the data goes. Highlighted: the layers I built on.</small>
+      <small>Arrows show where the data goes. Highlighted: the layers I built on, both running as Docker containers on Kubernetes.</small>
     </div>
   )
 }

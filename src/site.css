@@ -268,39 +268,45 @@ textarea {
 .pf-experience__jobs button {
   display: block;
   width: 100%;
-  padding: 8px 0;
+  padding: 9px 0;
   border: 0;
   background: none;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.pf-experience__jobs strong {
+  display: block;
+  margin-bottom: 4px;
   font-size: clamp(1.9rem, 3.6vw, 3.1rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.1;
-  text-align: left;
   opacity: 0.55;
 }
 
-.pf-experience__jobs button:hover {
+.pf-experience__jobs span {
+  display: block;
+}
+
+.pf-experience__jobs strong + span {
+  font-weight: 600;
+}
+
+.pf-experience__jobs button:hover strong {
   opacity: 0.8;
 }
 
-.pf-site .pf-experience__jobs [aria-pressed='true'] {
+.pf-experience__jobs [aria-expanded='true'] strong {
   color: var(--pf-accent);
   opacity: 1;
 }
 
-.pf-experience__details {
-  padding-top: 20px;
-}
-
-.pf-experience__details p:first-child {
-  font-weight: 600;
-}
-
-.pf-experience__details ul {
+.pf-experience__jobs ul {
   display: grid;
   gap: 10px;
   max-width: 60ch;
-  margin-top: 12px;
+  padding-block: 6px 16px;
 }
 
 .pf-experience canvas {

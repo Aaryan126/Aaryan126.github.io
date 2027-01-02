@@ -43,17 +43,17 @@ export default function Experience() {
       <div className="pf-shell">
         <h2>Work experience</h2>
         <div className="pf-experience__layout">
-          <div>
-            <div className="pf-experience__jobs">
-              {experience.map((option) => (
-                <button key={option.company} type="button" aria-pressed={option === job} onClick={() => openJob(option)}>{option.company}</button>
-              ))}
-            </div>
-            <div className="pf-experience__details" aria-live="polite">
-              <p>{job.role}</p>
-              <p>{job.dates}</p>
-              <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            </div>
+          <div className="pf-experience__jobs">
+            {experience.map((option) => (
+              <div key={option.company}>
+                <button type="button" aria-expanded={option === job} onClick={() => openJob(option)}>
+                  <strong>{option.company}</strong>
+                  <span>{option.role}</span>
+                  <span>{option.dates}</span>
+                </button>
+                {option === job && <ul>{option.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+              </div>
+            ))}
           </div>
           <DotPicture {...job.pictures[current]} />
         </div>
