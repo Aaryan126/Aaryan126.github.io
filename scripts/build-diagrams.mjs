@@ -6,6 +6,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const FOLDER = 'src/diagrams'
 const FONTS = process.env.FONTS
+// Space between steps. The five platform layers sit closer so their text stays readable.
+const LAYER_GAP = { adapt: 70, platform: 30 }
 const THEME_COLOURS = {
   '#aaaa01': 'var(--pf-diagram-outline)',
   '#aaaa02': 'var(--pf-accent)',
@@ -25,6 +27,7 @@ for (const name of names) {
   const output = `${FOLDER}/${name}.svg`
   execFileSync(process.env.D2 ?? 'd2', [
     '--layout', 'elk', '--pad', '2', '--no-xml-tag', '--salt', name,
+    '--elk-nodeNodeBetweenLayers', String(LAYER_GAP[name.split('-')[0]]),
     '--font-regular', `${FONTS}/h400.ttf`, '--font-italic', `${FONTS}/h400.ttf`,
     '--font-semibold', `${FONTS}/h600.ttf`, '--font-bold', `${FONTS}/h600.ttf`,
     `${FOLDER}/${name}.d2`, output,

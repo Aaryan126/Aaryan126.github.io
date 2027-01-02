@@ -110,7 +110,7 @@ export const projects = [
     image: '/projects/adapt.webp',
     year: '2026',
     role: 'Multi-model orchestration and full-stack development',
-    timeline: 'Agent Forge AI Hackathon',
+    timeline: 'Agent Forge AI Hackathon by Z.ai and GMI Cloud',
     outcome: '1st place out of 20+ teams · six Asian markets',
     summary:
       'A multi-model pipeline that produces culturally adapted strategy, multilingual copy, and localized imagery for advertising in Singapore, Thailand, Malaysia, Indonesia, China and the Philippines.',
@@ -178,8 +178,8 @@ export const projects = [
       },
       {
         number: '03',
-        title: 'Feedback during invisible work',
-        text: 'Processing states make local inference understandable and prevent a fast utility from feeling unresponsive.',
+        title: 'Clean edges after the model',
+        text: 'The model’s mask is only a starting point. A guided filter aligns it to the photo, trimap-based alpha matting resolves uncertain pixels, gradient-aware feathering softens edges only where needed, and defringing removes leftover background colour.',
       },
     ],
     reflection:
@@ -266,27 +266,28 @@ export const claims = [
       {
         label: 'Detection',
         source: 'Univers',
-        title: 'Bad building data caught in ~2 minutes, not ~30',
-        text: 'Hotels and shopping malls watch their buildings on Univers dashboards. When a fault in a building’s own system sent wrong readings, engineers had to spot them by hand. I built a service that catches them and emails an alert.',
+        title: 'Wrong energy data caught in ~2 minutes, not ~30',
+        text: 'Faults at a client’s site can send wrong readings to the Univers platform. Engineers used to check for them by hand, so I built a service that spots them in real time and emails an alert.',
         figure: 'detection',
       },
       {
         label: 'Clients',
         source: 'Univers',
-        title: 'Software for hotels and shopping malls',
-        text: 'I built dashboards, APIs and AI tools for Univers clients, from the data pipelines to language models running inside a client’s own network.',
+        title: 'Live energy data, from site to screen',
+        text: 'I built features in TypeScript and Java for the real-time web platform where clients see their cooling load, the energy they save and what that saves them in cost.',
+        figure: 'platform',
         stats: [
-          ['8', 'clients with live dashboards and APIs'],
-          ['2', 'AI systems run entirely on client hardware'],
-          ['~25%', 'faster answers to technical questions about heating and cooling'],
-          ['20%', 'shorter dashboard load time'],
+          ['8', 'clients served at the same time'],
+          ['2', 'AI systems with local LLMs, run on client hardware'],
+          ['~25%', 'faster answers to technical HVAC questions'],
+          ['20%', 'shorter load time'],
         ],
       },
       {
         label: 'Products',
         source: 'AlphaDrop, a Chrome extension with 400+ users',
         title: 'Background removal that never uploads your photo',
-        text: 'The AI model runs on your own computer, so it’s free and private. Drag to compare.',
+        text: 'The AI model runs on your own computer, so it’s free and private. Its raw cutout has rough edges, so I built the steps that clean them up: a guided filter, trimap-based alpha matting and colour defringing, which help keep hair and fur soft. Drag to compare.',
         figure: 'cutout',
         project: 'alphadrop',
       },
@@ -311,7 +312,7 @@ export const claims = [
         label: 'Research agents',
         source: 'Research Orchestration',
         title: 'Three agents that check each other',
-        text: 'Reading dozens of papers for a literature review can take weeks, and AI summaries can make claims the papers don’t support. Here, one agent writes the review from a library of ~200 papers, one challenges the draft, and one checks claims against the papers.',
+        text: 'AI-written literature reviews can make claims the papers don’t support. Here, one agent writes the review, one challenges the draft, and one checks claims against the papers. They search ~200 papers on agentic AI that I indexed in Elasticsearch, and I wrote ES|QL queries to find publication trends and the most cited work.',
         figure: 'papers',
         project: 'research-orchestration',
       },
@@ -325,7 +326,7 @@ export const claims = [
     proofs: [
       {
         label: 'ADapt',
-        source: '1st place, Agent Forge',
+        source: '1st place, Agent Forge, a hackathon by Z.ai and GMI Cloud',
         title: 'Adverts that change with the culture',
         text: 'Give ADapt an advert and pick a country, such as Thailand or Indonesia. It plans around local languages, festivals and taboos, then writes new copy and makes a new image. It covers six Asian markets.',
         figure: 'adaptPipeline',
@@ -349,7 +350,7 @@ export const claims = [
       },
       {
         label: 'More',
-        title: 'Three more results',
+        title: 'More wins',
         awards: [
           {
             result: '1st place, Health & Wellness',
@@ -415,9 +416,10 @@ export const experience = [
     dates: 'May 2025 to Apr 2026',
     pictures: [{ shape: 'signal', label: 'Sensor signal with one spike' }],
     points: [
+      'Built features for the real-time platform where clients track their cooling load, energy and cost savings, in TypeScript and Java Spring Boot.',
       'Built an AI assistant with the engineering and go-to-market teams that answers technical questions about heating, ventilation and air conditioning (HVAC).',
       'Set up AI systems with locally hosted language models, so client data never left their site.',
-      'Built alerts for wrong readings coming in from clients’ building systems, tuned on past incidents to balance missed faults against false alarms.',
+      'Built alerts for wrong data reaching the platform, tuned on past incidents to balance missed faults against false alarms.',
     ],
   },
   {

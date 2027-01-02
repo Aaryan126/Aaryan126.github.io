@@ -11,7 +11,7 @@ export const evidence = [
   { kind: 'education', source: 'NUS', text: 'Studying a Master of Computing in Artificial Intelligence at NUS, National University of Singapore, Aug 2026 to Dec 2027.' },
   { kind: 'education', source: 'NTU', text: 'Graduated with a Bachelor of Engineering degree in Electrical and Electronic Engineering from NTU, Nanyang Technological University, with Honours (Distinction).' },
   { kind: 'award', source: 'Echelon 2026', text: 'Won 1st place and $16,000 in prizes at the Echelon AI Workflow Competition with BOLDR SignalDesk.' },
-  { kind: 'award', source: 'Agent Forge', text: 'Won 1st place at the Agent Forge AI Hackathon with ADapt, localizing ads for 6 markets.' },
+  { kind: 'award', source: 'Agent Forge', text: 'Won 1st place at the Agent Forge AI Hackathon by Z.ai and GMI Cloud with ADapt, localizing ads for 6 markets.' },
   { kind: 'award', source: 'Qoder x Alibaba Cloud', text: '1st runner-up at the Qoder x Alibaba Cloud Hackathon with Trace, a decision-memory platform.' },
   { kind: 'award', source: 'Microsoft Copilot Buildathon', text: 'Won 1st place in Health & Wellness with Belonging Buddy, a student wellbeing assistant.' },
   { kind: 'award', source: 'Ship It Hack', text: '2nd runner-up at the Ship It Hack hackathon with RehabLens AI, a physiotherapy tool built on Replit.' },

@@ -1,0 +1,11 @@
+# How live data reaches the Univers platform. The highlighted layers are the ones Aaryan built on.
+bms: "Cooling controls\n(BMS)" {class: box}
+edge: "Edge device\non site" {class: box}
+enos: "EnOS, Univers’s\ndata platform" {class: box}
+api: "Spring Boot API\non Kubernetes" {class: key}
+web: "TypeScript\nweb app" {class: key}
+
+bms -> edge {class: flow}
+edge -> enos {class: flow}
+enos -> api {class: flow}
+api -> web {class: flow}

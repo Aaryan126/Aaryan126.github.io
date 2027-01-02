@@ -529,6 +529,26 @@ textarea {
   gap: 14px;
 }
 
+.pf-gate .pf-steps {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pf-gate .pf-steps li:first-child {
+  grid-column: 1 / -1;
+  min-height: 104px;
+}
+
+.pf-gate .pf-steps li:not(:first-child) {
+  min-height: 68px;
+}
+
+.pf-gate cite {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
 .pf-gate__questions button {
   min-height: 48px;
   padding: 10px 14px;
@@ -641,6 +661,20 @@ textarea {
 .pf-diagram__tall {
   display: none;
   max-width: 400px;
+}
+
+.pf-platform .pf-diagram {
+  --pf-accent: var(--pf-text);
+  --pf-accent-ink: var(--pf-ground);
+}
+
+.pf-platform .connection {
+  stroke-dasharray: 5 5;
+  animation: pf-data-flow 900ms linear infinite;
+}
+
+@keyframes pf-data-flow {
+  to { stroke-dashoffset: -10; }
 }
 
 .pf-papers__dots {

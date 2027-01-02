@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import adaptTall from '../diagrams/adapt-tall.svg?raw'
 import adaptWide from '../diagrams/adapt-wide.svg?raw'
+import platformTall from '../diagrams/platform-tall.svg?raw'
+import platformWide from '../diagrams/platform-wide.svg?raw'
 
 const IMAGES = '/projects/figures'
 
@@ -119,18 +121,37 @@ function EchelonAward() {
 const ADAPT_SUMMARY = 'How ADapt works: the advert, the market and the brief shape one strategy. '
   + 'The strategy drives the copy and the image, which make the localised ad.'
 
-function AdaptPipeline() {
+const PLATFORM_SUMMARY = 'How live data reaches the client: the cooling controls send it to an edge device on site, '
+  + 'then to EnOS, then to the Spring Boot API on Kubernetes, and finally to the TypeScript web app.'
+
+function Diagram({ wide, tall, summary }) {
   return (
-    <div className="pf-diagram" role="img" aria-label={ADAPT_SUMMARY}>
-      <div className="pf-diagram__wide" dangerouslySetInnerHTML={{ __html: adaptWide }} />
-      <div className="pf-diagram__tall" dangerouslySetInnerHTML={{ __html: adaptTall }} />
+    <div className="pf-diagram" role="img" aria-label={summary}>
+      <div className="pf-diagram__wide" dangerouslySetInnerHTML={{ __html: wide }} />
+      <div className="pf-diagram__tall" dangerouslySetInnerHTML={{ __html: tall }} />
+    </div>
+  )
+}
+
+function AdaptPipeline() {
+  return <Diagram wide={adaptWide} tall={adaptTall} summary={ADAPT_SUMMARY} />
+}
+
+function PlatformLayers() {
+  return (
+    <div className="pf-platform">
+      <Diagram wide={platformWide} tall={platformTall} summary={PLATFORM_SUMMARY} />
+      <small>Arrows show where the data goes. Highlighted: the layers I built on.</small>
     </div>
   )
 }
 
 const QUESTIONS = [
-  { text: 'Are your FKM rubber watch straps BPA-free and safe for kids?', hasEvidence: true },
-  { text: 'Do you offer carbon-neutral shipping?', hasEvidence: false },
+  {
+    text: 'Are your FKM rubber watch straps BPA-free and safe for kids?',
+    evidence: 'The rubber straps are BPA-free and non-toxic. We recommend adult supervision for children wearing any watch.',
+  },
+  { text: 'Do you offer carbon-neutral shipping?' },
 ]
 
 const REVIEWS = {
@@ -142,7 +163,7 @@ const REVIEWS = {
 function ApprovalGate() {
   const [question, setQuestion] = useState(QUESTIONS[0])
   const [review, setReview] = useState('waiting')
-  const { hasEvidence } = question
+  const hasEvidence = Boolean(question.evidence)
   const { status, tone, result } = REVIEWS[review]
 
   const ask = (next) => {
@@ -158,7 +179,7 @@ function ApprovalGate() {
         ))}
       </div>
       <ol className="pf-steps">
-        <li className={hasEvidence ? 'is-go' : 'is-stop'}><b>Evidence</b>{hasEvidence ? 'Found in BOLDR’s documents' : 'Nothing in BOLDR’s documents'}</li>
+        <li className={hasEvidence ? 'is-go' : 'is-stop'}><b>Evidence</b>{hasEvidence ? <><q>{question.evidence}</q><cite>From BOLDR’s FAQ</cite></> : 'Nothing in BOLDR’s documents'}</li>
         <li className={hasEvidence ? 'is-go' : ''}><b>Draft</b>{hasEvidence ? 'Written from that evidence' : 'Not written'}</li>
         <li className={hasEvidence ? tone : ''}><b>Person</b>{hasEvidence ? status : 'Gets the question'}</li>
       </ol>
@@ -252,6 +273,7 @@ function DecisionHistory() {
 
 const FIGURES = {
   detection: DetectionRace,
+  platform: PlatformLayers,
   cutout: Cutout,
   approval: ApprovalGate,
   papers: PaperReview,
